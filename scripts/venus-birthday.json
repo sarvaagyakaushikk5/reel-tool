@@ -1,0 +1,85 @@
+{
+ "id": "venus-birthday",
+ "status": "approved",
+ "title": "A day on Venus is longer than its year",
+ "caption": "Venus had a birthday before her day ended. Follow for more things that sound fake but aren't.",
+ "hashtags": [
+  "space",
+  "venus",
+  "science",
+  "learnsomething"
+ ],
+ "sources": [
+  "https://science.nasa.gov/venus/venus-facts/"
+ ],
+ "background": "space",
+ "guest": {
+  "kind": "planet",
+  "color": "#f2b45a",
+  "voice": "bf_emma"
+ },
+ "lines": [
+  {
+   "who": "guest",
+   "text": "I had a birthday before my day ended.",
+   "mood": "happy",
+   "prop": "orbit"
+  },
+  {
+   "who": "pip",
+   "text": "That's impossible!",
+   "mood": "shocked",
+   "prop": "bang"
+  },
+  {
+   "who": "guest",
+   "text": "I take 243 of your days to spin once.",
+   "mood": "neutral",
+   "prop": "spin"
+  },
+  {
+   "who": "guest",
+   "text": "A lap of the Sun takes me only 225.",
+   "mood": "neutral",
+   "prop": "orbit"
+  },
+  {
+   "who": "pip",
+   "text": "So your day is longer than your year?",
+   "mood": "curious",
+   "prop": "question"
+  },
+  {
+   "who": "moss",
+   "text": "One spin is. Sunrise to sunrise is about 117 of your days.",
+   "mood": "grumpy",
+   "prop": "sun"
+  },
+  {
+   "who": "pip",
+   "text": "Why so different?",
+   "mood": "curious",
+   "prop": "question"
+  },
+  {
+   "who": "moss",
+   "text": "She spins backwards while circling the Sun. The two motions add up.",
+   "mood": "grumpy",
+   "prop": "spin"
+  },
+  {
+   "who": "pip",
+   "text": "Backwards? Then the sun rises...",
+   "mood": "shocked",
+   "prop": "bang",
+   "pause": 0.35
+  },
+  {
+   "who": "guest",
+   "text": "In the west. Now hush. It's still today.",
+   "mood": "grumpy",
+   "prop": "sunrise"
+  }
+ ],
+ "approved_on": "2026-11-29T02:11:26.703187+00:00"
+}

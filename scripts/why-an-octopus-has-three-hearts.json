@@ -1,0 +1,86 @@
+{
+ "id": "why-an-octopus-has-three-hearts",
+ "status": "draft",
+ "topic": "Why an octopus has three hearts",
+ "title": "Why an Octopus Has Three Hearts",
+ "caption": "Three hearts, blue copper blood, and one heart that stops when you swim. Octopus biology is wild. \ud83d\udc19\ud83d\udc99",
+ "hashtags": [
+  "octopus",
+  "animalfacts",
+  "oceanlife",
+  "sciencefacts",
+  "marinebiology"
+ ],
+ "sources": [
+  "https://www.britannica.com/animal/octopus-cephalopod",
+  "https://en.wikipedia.org/wiki/Octopus"
+ ],
+ "background": "ocean",
+ "guest": {
+  "kind": "blob",
+  "color": "#c0508a",
+  "voice": "bf_emma"
+ },
+ "lines": [
+  {
+   "who": "guest",
+   "text": "My blood is blue. I have three hearts. Don't panic.",
+   "mood": "shocked",
+   "prop": null
+  },
+  {
+   "who": "zap",
+   "text": "Spares! In case one breaks!",
+   "mood": "happy",
+   "prop": "bang"
+  },
+  {
+   "who": "moss",
+   "text": "Wrong. Two hearts push blood through the gills.",
+   "mood": "grumpy",
+   "prop": null
+  },
+  {
+   "who": "guest",
+   "text": "The third heart feeds the rest of my body.",
+   "mood": "neutral",
+   "prop": null
+  },
+  {
+   "who": "moss",
+   "text": "Octopus blood uses copper to carry oxygen. That makes it blue.",
+   "mood": "neutral",
+   "prop": null
+  },
+  {
+   "who": "guest",
+   "text": "And when I swim, my body heart stops.",
+   "mood": "curious",
+   "prop": null
+  },
+  {
+   "who": "zap",
+   "text": "Stops?!",
+   "mood": "shocked",
+   "prop": "question"
+  },
+  {
+   "who": "guest",
+   "text": "Yep. So I crawl. Swimming tires me out.",
+   "mood": "neutral",
+   "prop": null
+  },
+  {
+   "who": "moss",
+   "text": "Three hearts, and still tired.",
+   "mood": "grumpy",
+   "prop": null
+  },
+  {
+   "who": "guest",
+   "text": "Not spares, kid. Three hearts, three jobs.",
+   "mood": "happy",
+   "prop": null
+  }
+ ]
+}

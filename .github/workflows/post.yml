@@ -1,0 +1,28 @@
+name: Post today's reel
+on:
+  schedule: [{cron: "7 13 * * *"}]   # about 18:37 IST; GitHub may start it late
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: reel-state}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bash setup.sh && python -m playwright install-deps chromium
+      - run: python reel.py post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: always()
+        run: |
+          git config user.name reel-bot
+          git config user.email reel-bot@users.noreply.github.com
+          git add scripts
+          git diff --cached --quiet || { git commit -m "Record posted reel" && git pull --rebase && git push; }

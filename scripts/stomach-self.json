@@ -1,0 +1,33 @@
+{
+ "id": "stomach-self",
+ "status": "draft",
+ "title": "Why your stomach doesn't digest itself",
+ "caption": "Your stomach holds acid all day. So why is it still here?",
+ "hashtags": ["humanbody", "science", "stomach", "learnsomething"],
+ "sources": ["https://www.britannica.com/science/human-digestive-system/Gastric-mucosa",
+             "https://www.scientificamerican.com/article/why-dont-our-digestive-ac/"],
+ "cast": {"wall": {"voice": "bm_george", "speed": 1.0}, "acid": {"voice": "am_puck", "speed": 1.15}},
+ "art": {
+  "images": {
+   "bg_stomach": {"type": "background", "prompt": "Inside a human stomach: pink folded walls with deep ridges and texture, a pool of bubbling yellow-green liquid across the bottom third."},
+   "wall": {"type": "character", "prompt": "A chubby pink stomach lining cell, tall rounded rectangle shape, with two short arms."},
+   "wall_shield": {"type": "character", "from": "wall", "prompt": "the cell is now wrapped in a thick glossy pale-blue layer of slime."},
+   "acid": {"type": "character", "prompt": "A mischievous blob of bright yellow-green acid shaped like a big splashing droplet with tiny bubbles."},
+   "bubbles": {"type": "prop", "prompt": "A cluster of small white fizzing bubbles."}
+  },
+  "scenes": {"inside": {"background": "bg_stomach", "actors": {
+   "wall": {"image": "wall", "x": 0.28, "y": 0.55, "h": 0.28},
+   "acid": {"image": "acid", "x": 0.74, "y": 0.6, "h": 0.22}}}}
+ },
+ "lines": [
+  {"scene": "inside", "who": "acid", "text": "I can break down your lunch. You're next.", "mood": "happy"},
+  {"who": "wall", "text": "Nice try. Watch this.", "mood": "grumpy"},
+  {"who": "wall", "text": "Thick mucus, all over me.", "mood": "happy", "swap": {"wall": "wall_shield"}},
+  {"who": "acid", "text": "Slime? That's your whole plan?", "mood": "curious"},
+  {"who": "wall", "text": "It's packed with bicarbonate. It neutralizes you right at my door.", "mood": "neutral", "show": [{"image": "bubbles", "x": 0.5, "y": 0.55, "h": 0.14}]},
+  {"who": "acid", "text": "Fine. But what if I sneak through?", "mood": "grumpy"},
+  {"who": "wall", "text": "Damaged cells get shed, and new ones replace them fast.", "mood": "happy"},
+  {"who": "acid", "text": "So you never stop rebuilding?", "mood": "shocked"},
+  {"who": "wall", "text": "Never. If the shield fails, you get an ulcer.", "mood": "grumpy"}
+ ]
+}

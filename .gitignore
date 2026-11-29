@@ -1,0 +1,7 @@
+models/
+out/
+__pycache__/
+.env
+.venv/
+Claude outputs/
+.env.*

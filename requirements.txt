@@ -1,0 +1,7 @@
+kokoro-onnx>=0.4.9
+numpy>=1.26
+onnxruntime>=1.20
+playwright>=1.49
+requests>=2.31
+soundfile>=0.12
+pillow>=10

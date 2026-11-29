@@ -1,0 +1,21 @@
+name: Refresh Instagram token
+# Tokens last 60 days. Needs secret GH_SECRETS_TOKEN: a fine-grained GitHub token for this
+# repository only, with "Secrets: read and write".
+on:
+  schedule: [{cron: "41 5 1,15 * *"}]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          set -euo pipefail
+          new=$(curl -sf -G https://graph.instagram.com/refresh_access_token \
+            --data-urlencode grant_type=ig_refresh_token \
+            --data-urlencode "access_token=$IG_ACCESS_TOKEN" | jq -er .access_token)
+          echo "::add-mask::$new"
+          printf %s "$new" | gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"

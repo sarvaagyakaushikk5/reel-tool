@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,INK='#14142b',x=document.getElementById('c').getContext('2d'),IMG={};
+window.load=async urls=>{for(const [n,u] of Object.entries(urls)){const i=new Image();i.src=u;await i.decode();IMG[n]=i}};
+const back=p=>{p=Math.min(1,Math.max(0,p));return 1+2.9*Math.pow(p-1,3)+1.9*Math.pow(p-1,2)};
+function stroke(w){x.lineWidth=w;x.strokeStyle=INK;x.lineCap='round';x.lineJoin='round';x.stroke()}
+function dot(cx,cy,r,fill,w){x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=fill;x.fill();if(w)stroke(w)}
+function line(a,b,c,d,w){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);stroke(w)}
+
+// Eyes and mouth drawn over a faceless character. u = a quarter of the face width.
+function face(cx,cy,u,mood,open,blink,look){
+ const eye=u*(mood==='shocked'?.78:.66), lw=Math.max(4,u*.15);
+ for(const s of[-1,1]){
+  const ex=cx+s*u*.95;
+  if(blink){line(ex-eye*.8,cy,ex+eye*.8,cy,lw);continue}
+  dot(ex,cy,eye,'#fff',lw);
+  dot(ex+look*eye*.3,cy,eye*(mood==='shocked'?.2:.4),INK);
+  if(mood==='grumpy')line(ex+s*eye*1.1,cy-eye*1.5,ex-s*eye*.8,cy-eye*.75,lw*1.4);
+  if(mood==='curious'||mood==='shocked')line(ex-eye*.6,cy-eye*(s>0?1.75:1.45),ex+eye*.6,cy-eye*1.55,lw);
+ }
+ const my=cy+u*1.35;
+ x.beginPath();
+ if(open>.08){x.ellipse(cx,my+open*u*.2,u*.55,u*(.15+open*.5),0,0,7);x.fillStyle='#6b2230';x.fill();stroke(lw)}
+ else if(mood==='happy'){x.moveTo(cx-u*.6,my-u*.15);x.quadraticCurveTo(cx,my+u*.55,cx+u*.6,my-u*.15);stroke(lw)}
+ else if(mood==='grumpy'){x.moveTo(cx-u*.55,my+u*.2);x.quadraticCurveTo(cx,my-u*.3,cx+u*.55,my+u*.2);stroke(lw)}
+ else if(mood==='shocked'){x.ellipse(cx,my+u*.1,u*.25,u*.35,0,0,7);x.fillStyle='#6b2230';x.fill();stroke(lw)}
+ else{x.moveTo(cx-u*.4,my);x.quadraticCurveTo(cx,my+u*.25,cx+u*.4,my);stroke(lw)}
+}
+
+function text(str,cx,cy,size,maxW,fill,edge){
+ x.font=`${size}px Anton`;
+ const w=x.measureText(str).width; if(w>maxW){size*=maxW/w;x.font=`${size}px Anton`}
+ x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ x.lineWidth=size*.17;x.strokeStyle=INK;x.strokeText(str,cx,cy);x.fillStyle=fill||'#fff';x.fillText(str,cx,cy);
+}
+function wrap(str,size,maxW){
+ x.font=`${size}px Anton`;const out=[''];
+ for(const w of str.split(' ')){const t=(out[out.length-1]+' '+w).trim();
+  if(x.measureText(t).width>maxW&&out[out.length-1])out.push(w);else out[out.length-1]=t}
+ return out;
+}
+
+window.draw=(t,s)=>{
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=INK;x.fillRect(0,0,W,H);
+ x.save();
+ const z=1.02+.03*Math.min(1,s.since/2.5), fx=W/2+(s.focus-.5)*90;
+ const shake=s.shake&&s.since<.35?Math.sin(s.since*90)*14*(1-s.since/.35):0;
+ x.translate(fx+shake,H*.55);x.scale(z,z);x.translate(-fx,-H*.55);
+ const bg=IMG[s.background], k=Math.max(W/bg.width,H/bg.height);
+ x.drawImage(bg,(W-bg.width*k)/2,(H-bg.height*k)/2,bg.width*k,bg.height*k);
+ for(const a of s.actors){
+  const img=IMG[a.image], talking=s.who===a.id;
+  const pop=talking?1+.07*back(s.since/.25):1, h=a.h*H*pop, w=h*img.width/img.height;
+  const bob=Math.sin((t+a.phase)*2.4)*7-(talking?Math.abs(Math.sin(s.since*9))*16*Math.max(0,1-s.since):0);
+  const left=a.x*W-w/2, top=a.y*H-h/2+bob;
+  x.drawImage(img,left,top,w,h);
+  if(a.face)face(left+a.face.x*w,top+a.face.y*h,a.face.w*w/4,a.mood,talking?s.open:0,
+                 ((t+a.phase)%3.3)<.12,a.look);
+ }
+ for(const p of s.props){
+  const img=IMG[p.image], k=back(s.propAge/.3), h=p.h*H*k, w=h*img.width/img.height;
+  x.drawImage(img,p.x*W-w/2,p.y*H-h/2+Math.sin(t*3)*8,w,h);
+ }
+ x.restore();
+ wrap(s.title.toUpperCase(),68,940).slice(0,2).forEach((l,i)=>text(l,W/2,170+i*84,68,940));
+ if(s.word){const k=.82+.18*back(s.wordAge/.14);x.save();x.translate(W/2,1500);x.scale(k,k);
+  text(s.word.toUpperCase(),0,0,150,940);x.restore()}
+};
+</script></body></html>
