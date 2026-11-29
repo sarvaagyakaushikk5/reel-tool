@@ -1,0 +1,113 @@
+{
+ "id": "stomach-scene",
+ "status": "draft",
+ "title": "Why your stomach doesn't digest itself",
+ "caption": "Your stomach holds acid all day. So why is it still here?",
+ "hashtags": [
+  "humanbody",
+  "science",
+  "stomach",
+  "learnsomething"
+ ],
+ "sources": [
+  "https://www.britannica.com/science/human-digestive-system/Gastric-mucosa",
+  "https://www.scientificamerican.com/article/why-dont-our-digestive-ac/"
+ ],
+ "cast": {
+  "wall": {
+   "voice": "bm_george",
+   "speed": 1.0
+  },
+  "acid": {
+   "voice": "am_puck",
+   "speed": 1.15
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Inside a human stomach with deep pink folded walls and a pool of bubbling yellow-green acid. On the left, a big chubby pink stomach lining cell bulges out of the stomach wall, rooted in the tissue, with two short arms. On the right, a mischievous blob of yellow-green acid rises out of the pool, its lower body merging into the liquid."
+   },
+   "main_shield": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "a thick glossy pale-blue layer of mucus now coats the pink cell and the wall around it."
+   },
+   "bubbles": {
+    "type": "prop",
+    "prompt": "A cluster of small white fizzing bubbles."
+   }
+  },
+  "scenes": {
+   "inside": {
+    "picture": "main",
+    "actors": {
+     "wall": {
+      "look": "the big pink cell on the left, bulging out of the wall"
+     },
+     "acid": {
+      "look": "the yellow-green acid blob on the right, rising from the pool"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "inside",
+   "who": "acid",
+   "text": "I can break down your lunch. You're next.",
+   "mood": "happy"
+  },
+  {
+   "who": "wall",
+   "text": "Nice try. Watch this.",
+   "mood": "grumpy"
+  },
+  {
+   "who": "wall",
+   "text": "Thick mucus, all over me.",
+   "mood": "happy",
+   "picture": "main_shield"
+  },
+  {
+   "who": "acid",
+   "text": "Slime? That's your whole plan?",
+   "mood": "curious"
+  },
+  {
+   "who": "wall",
+   "text": "It's packed with bicarbonate. It neutralizes you right at my door.",
+   "mood": "neutral",
+   "show": [
+    {
+     "image": "bubbles",
+     "x": 0.52,
+     "y": 0.4,
+     "h": 0.1
+    }
+   ]
+  },
+  {
+   "who": "acid",
+   "text": "Fine. But what if I sneak through?",
+   "mood": "grumpy"
+  },
+  {
+   "who": "wall",
+   "text": "Damaged cells get shed, and new ones replace them fast.",
+   "mood": "happy"
+  },
+  {
+   "who": "acid",
+   "text": "So you never stop rebuilding?",
+   "mood": "shocked"
+  },
+  {
+   "who": "wall",
+   "text": "Never. If the shield fails, you get an ulcer.",
+   "mood": "grumpy"
+  }
+ ]
+}

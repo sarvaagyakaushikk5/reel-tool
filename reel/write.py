@@ -44,23 +44,26 @@ only; no brands, famous characters or real people.
 
 Topic: {topic}
 
+How it is drawn: each scene is ONE picture that already contains its characters, drawn as part of
+the place (attached to it, sitting in it). Characters are drawn without faces; moving eyes and mouths
+are added later, so characters never walk around. Changes are edits of the same picture.
+
 Reply with only JSON in exactly this shape:
 {{"id":"lowercase-hyphen-slug","title":"short on-screen title","caption":"...","hashtags":["..."],
 "sources":["https://..."],
 "cast":{{"name":{{"voice":"am_puck|af_bella|bm_george|bf_emma","speed":1.05}}}},
 "art":{{
  "images":{{
-  "bg_main":{{"type":"background","prompt":"detailed description of the place"}},
-  "hero":{{"type":"character","prompt":"body shape, colours, accessories; never describe a face"}},
-  "hero_changed":{{"type":"character","from":"hero","prompt":"only what changes"}},
-  "thing":{{"type":"prop","prompt":"..."}}}},
- "scenes":{{"main":{{"background":"bg_main","actors":{{"name":{{"image":"hero","x":0.3,"y":0.6,"h":0.26}}}}}}}}}},
+  "main":{{"type":"scene","prompt":"the place in detail, then each character: shape, colour, where it is (left/right) and how it is joined to the place"}},
+  "main_changed":{{"type":"scene","from":"main","prompt":"only what changes"}},
+  "thing":{{"type":"prop","prompt":"a tool or object that appears"}}}},
+ "scenes":{{"main":{{"picture":"main","actors":{{"name":{{"look":"short description to find it: colour, shape, side"}}}}}}}}}},
 "lines":[{{"scene":"main","who":"name","text":"...","mood":"neutral|curious|shocked|grumpy|happy",
-"show":[{{"image":"thing","x":0.5,"y":0.35,"h":0.18}}],"swap":{{"name":"hero_changed"}}}}]}}
-Rules: at most 8 images and 2 scenes. At most 3 actors per scene, none overlapping. x, y are the
-centre and h the height, as fractions of the screen; keep actors between y 0.4 and 0.68. "show" and
-"swap" are optional; a swap lasts until the end. For a human character add "face": false to its
-image, so that the art includes the face."""
+"picture":"main_changed","show":[{{"image":"thing","x":0.5,"y":0.35,"h":0.18}}]}}]}}
+Rules: at most 6 images and 2 scenes. At most 3 characters per scene, large, side by side, not
+overlapping. "picture" is optional and switches the scene to an edited version from that line on.
+"show" is optional: x, y are the centre and h the height as fractions of the screen. Never describe
+a face."""
 
 
 def ask(prompt, config):

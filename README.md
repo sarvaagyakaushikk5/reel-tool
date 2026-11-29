@@ -32,6 +32,24 @@ and run preview again.
 (low, medium, high) control cost and detail. The `art` folder must be uploaded to GitHub,
 and the automated runs need the repository secret `OPENAI_API_KEY`.
 
+## Single-picture episodes (characters drawn into the scene)
+    .venv\Scripts\python reel.py art stomach-scene       # draws pictures, then Claude places faces
+    .venv\Scripts\python reel.py preview stomach-scene
+`art` needs both OPENAI_API_KEY and ANTHROPIC_API_KEY. Open `art\stomach-scene\check_*.png`
+to see where faces will go. To move one, add `"face_at": {"x": 0.3, "y": 0.5, "w": 0.2}` to that
+actor in the script (fractions of the picture), or delete `faces.json` to have them found again.
+Delete a picture to redraw it; redraw its edited versions too.
+
+## Find topics that are already working
+    .venv\Scripts\python reel.py topics          # writes out\topic_ideas.md
+    .venv\Scripts\python reel.py topics --add    # also puts them first in topics.txt
+Needs `YOUTUBE_API_KEY` in `.env`: Google Cloud console, same project, APIs & Services,
+Credentials, Create credentials, API key; restrict it to YouTube Data API v3.
+It reads only titles and view counts and turns them into neutral questions. It never fetches
+transcripts or footage. Check each topic and every script before approving.
+Change what it searches with `"finder"` in `config.json`: `queries`, `min_views`,
+`published_within_days`. Each query uses one of the 100 searches YouTube allows per day.
+
 ## Weekly routine
 1. Sunday: the "Write this week's drafts" action creates drafts and preview videos.
 2. You download the previews, open each script, **check every fact against its sources**,

@@ -1,6 +1,6 @@
 {
  "id": "venus-birthday",
- "status": "approved",
+ "status": "posted",
  "title": "A day on Venus is longer than its year",
  "caption": "Venus had a birthday before her day ended. Follow for more things that sound fake but aren't.",
  "hashtags": [
@@ -81,5 +81,7 @@
    "prop": "sunrise"
   }
  ],
- "approved_on": "2026-11-29T02:11:26.703187+00:00"
+ "approved_on": "2026-11-29T02:11:26.703187+00:00",
+ "posted_on": "2026-11-29",
+ "video_id": "A5dBv_6wKbA"
 }

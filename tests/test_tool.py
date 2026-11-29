@@ -113,6 +113,55 @@ class ToolTests(unittest.TestCase):
         edits = [c for c in post.call_args_list if c.args[0].endswith("/edits")]
         self.assertEqual(len(edits), 1)
 
+    def test_scene_pictures_and_faces(self):
+        from reel import art as artmod
+        import base64, io
+        from PIL import Image
+        sample = rnd.ROOT / "scripts/stomach-scene.json"
+        script = json.loads(sample.read_text())
+        rnd.validate(script)
+        self.assertEqual(rnd.pictures_by_scene(script), {"inside": ["main", "main_shield"]})
+        buf = io.BytesIO(); Image.new("RGBA", (1024, 1536), (200, 80, 80, 255)).save(buf, "PNG")
+        drawn = Fake({"data": [{"b64_json": base64.b64encode(buf.getvalue()).decode()}]})
+        spots = '{"wall":{"cx":300,"cy":700,"w":200},"acid":{"cx":720,"cy":800,"w":180}}'
+        seen = Fake({"content": [{"type": "text", "text": spots}]})
+        reply = lambda url, **kw: seen if "anthropic" in url else drawn
+        out = self.root / "art"
+        with mock.patch.object(artmod, "folder", return_value=out), \
+             mock.patch.object(artmod, "load_faces", side_effect=lambda s: json.loads((out / "faces.json").read_text()) if (out / "faces.json").exists() else {}), \
+             mock.patch.dict(os.environ, {"OPENAI_API_KEY": "t", "ANTHROPIC_API_KEY": "t"}), \
+             mock.patch.object(artmod.requests, "post", side_effect=reply) as post:
+            artmod.make(sample); artmod.make(sample)
+        self.assertEqual(post.call_count, 5)  # 3 images + 2 face searches, nothing the second time
+        faces = json.loads((out / "faces.json").read_text())
+        self.assertAlmostEqual(faces["main"]["wall"]["x"], 300 / 1024, places=3)
+        self.assertTrue((out / "check_main_shield.png").exists())
+
+    def test_topic_finder(self):
+        from reel import topics as tp
+        (self.root / "topics.txt").write_text("# header\nWhy ice floats on water\n", encoding="utf-8")
+        video = lambda i, views, length: {"id": i, "statistics": {"viewCount": str(views)},
+            "snippet": {"title": f"Title {i}"}, "contentDetails": {"duration": length}}
+        def fake_get(url, params, headers, timeout):
+            self.assertNotIn("key", params)
+            if url.endswith("/search"):
+                return Fake({"items": [{"id": {"videoId": i}} for i in ("a", "b", "c")]})
+            return Fake({"items": [video("a", 5_000_000, "PT45S"), video("b", 900, "PT30S"),
+                                   video("c", 9_000_000, "PT3M40S")]})
+        reply = json.dumps({"topics": [{"topic": "Why ice floats on water", "from": 1},
+            {"topic": "Why cats purr when relaxed", "from": 1}, {"topic": "Out of range topic", "from": 7}]})
+        with mock.patch.object(tp, "ROOT", self.root), mock.patch.object(tp, "load_env"), \
+             mock.patch.object(tp.requests, "get", side_effect=fake_get), \
+             mock.patch.object(tp, "ask", return_value=reply) as ask, \
+             mock.patch.dict(os.environ, {"YOUTUBE_API_KEY": "k", "ANTHROPIC_API_KEY": "k"}):
+            picked = tp.find(add=True)
+        self.assertEqual([p["topic"] for p in picked], ["Why cats purr when relaxed"])
+        self.assertIn("1. Title a", ask.call_args[0][0])
+        self.assertNotIn("Title b", ask.call_args[0][0])  # too few views
+        self.assertNotIn("Title c", ask.call_args[0][0])  # too long to be a Short
+        self.assertEqual((self.root / "topics.txt").read_text().splitlines(),
+                         ["# header", "Why cats purr when relaxed", "Why ice floats on water"])
+
 
 if __name__ == "__main__":
     unittest.main()

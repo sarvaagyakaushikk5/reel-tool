@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Commands: write [n] | art <id> | preview [file] | approve <id>... | auth | post [--dry-run] | status"""
+"""Commands: topics [--add] | write [n] | art <id> | preview [file] | approve <id>... | auth | post [--dry-run] | status"""
 import datetime as dt, json, sys
 from pathlib import Path
-from reel.render import ROOT, render, validate
+from reel.render import ROOT, face_for, load_faces, pictures_by_scene, render, validate
 
 
 def scripts(status):
@@ -53,7 +53,10 @@ def post(dry_run=False, today=None):
 
 def main(args):
     cmd, rest = (args[0], args[1:]) if args else ("status", [])
-    if cmd == "write":
+    if cmd == "topics":
+        from reel.topics import find
+        find(add="--add" in rest)
+    elif cmd == "write":
         from reel.write import write
         write(int(rest[0]) if rest else 7)
     elif cmd == "art":
@@ -83,6 +86,12 @@ def main(args):
                       if not (ROOT / "art" / ident / f"{n}.png").exists()]
             if absent:
                 raise SystemExit(f"{ident} has no artwork yet. Run art and preview first.")
+            if script.get("art"):
+                faces = load_faces(script)
+                for scene, names in pictures_by_scene(script).items():
+                    actors = script["art"]["scenes"][scene]["actors"]
+                    if not all(face_for(faces, n, who, a) for n in names for who, a in actors.items()):
+                        raise SystemExit(f"{ident} has no face positions yet. Run art and preview first.")
             script.update(status="approved", approved_on=dt.datetime.now(dt.timezone.utc).isoformat())
             save(path, script)
             print("approved", ident)

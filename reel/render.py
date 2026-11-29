@@ -22,8 +22,8 @@ def validate_art(script):
     for name, spec in images.items():
         if not slug.fullmatch(name):
             errors.append(f"image name {name!r}: lowercase letters, digits, _ and - only")
-        if spec.get("type") not in ("background", "character", "prop") or not spec.get("prompt"):
-            errors.append(f"image {name}: needs a type (background/character/prop) and a prompt")
+        if spec.get("type") not in ("background", "character", "prop", "scene") or not spec.get("prompt"):
+            errors.append(f"image {name}: needs a type (scene/background/character/prop) and a prompt")
         source = spec.get("from")
         if source and (source not in images or images[source].get("from")):
             errors.append(f"image {name}: 'from' must name an image that has no 'from' of its own")
@@ -37,7 +37,19 @@ def validate_art(script):
 
     if not scenes:
         errors.append("needs at least one scene")
+    def is_picture(name):
+        return images.get(name, {}).get("type") == "scene"
+
     for sname, scene in scenes.items():
+        if "picture" in scene:  # characters are drawn into one picture; only faces move
+            if not is_picture(scene["picture"]):
+                errors.append(f"scene {sname}: 'picture' must name an image of type scene")
+            for who, actor in scene.get("actors", {}).items():
+                if who not in cast:
+                    errors.append(f"scene {sname}: {who!r} is not in 'cast'")
+                if not actor.get("look"):
+                    errors.append(f"scene {sname}, {who}: needs 'look' (how to spot it in the picture)")
+            continue
         if images.get(scene.get("background"), {}).get("type") != "background":
             errors.append(f"scene {sname}: 'background' must name a background image")
         for who, actor in scene.get("actors", {}).items():
@@ -56,6 +68,8 @@ def validate_art(script):
             errors.append(f"line {n}: empty text")
         if line.get("mood", "neutral") not in MOODS:
             errors.append(f"line {n}: unknown mood {line.get('mood')!r}")
+        if "picture" in line and not ("picture" in scenes[current] and is_picture(line["picture"])):
+            errors.append(f"line {n}: 'picture' needs a picture scene and an image of type scene")
         for prop in line.get("show", []):
             placed(prop, f"line {n} show")
         for who, image in line.get("swap", {}).items():
@@ -179,6 +193,63 @@ def state_at(t, script, cast, lines, env):
                 prop=line.get("prop"), propAge=t - lines[prop_from]["start"], word=word, wordAge=age)
 
 
+def pictures_by_scene(script):
+    """Which scene pictures each picture scene uses (its own plus any lines switch to)."""
+    scenes, used, current = script["art"]["scenes"], {}, None
+    for line in script["lines"]:
+        current = line.get("scene", current)
+        if "picture" in scenes[current]:
+            names = used.setdefault(current, [scenes[current]["picture"]])
+            if line.get("picture") and line["picture"] not in names:
+                names.append(line["picture"])
+    return used
+
+
+def load_faces(script):
+    path = ROOT / "art" / script["id"] / "faces.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def face_for(faces, picture, who, actor):
+    return actor.get("face_at") or faces.get(picture, {}).get(who)
+
+
+def picture_state_at(t, script, lines, env, faces):
+    index = max([i for i, l in enumerate(lines) if l["start"] <= t] or [0])
+    line, scenes = lines[index], script["art"]["scenes"]
+    scene_name, picture, previous, switched, moods, shown_since = None, None, None, 0, {}, 0
+    for i, l in enumerate(lines[: index + 1]):
+        new_scene = l.get("scene", scene_name)
+        new_picture = l.get("picture") or (scenes[new_scene]["picture"] if new_scene != scene_name else picture)
+        if new_picture != picture:
+            previous = picture if new_scene == scene_name else None  # fade only within a scene
+            picture, switched = new_picture, l["start"]
+        scene_name = new_scene
+        moods[l["who"]] = l.get("mood", "neutral")
+        if i == 0 or l.get("show", []) != lines[i - 1].get("show", []):
+            shown_since = l["start"]
+    actors = scenes[scene_name]["actors"]
+    spots = {who: face_for(faces, picture, who, a) for who, a in actors.items()}
+    speaker = spots[line["who"]]
+    drawn = []
+    for n, (who, spot) in enumerate(spots.items()):
+        gap = speaker["x"] - spot["x"]  # listeners look at the speaker
+        look = 0 if abs(gap) < 0.05 else (1 if gap > 0 else -1)
+        drawn.append(dict(spot, id=who, mood=moods.get(who, "neutral"), phase=n * 1.3, look=look))
+    before = lines[index - 1] if index and lines[index].get("scene", scene_name) == scene_name else line
+    last = spots.get(before["who"], speaker)
+    word, age = "", 0
+    for a, b, w in line["words"]:
+        if a <= t:
+            word, age = w, t - a
+    talking = line["start"] <= t < line["end"]
+    return dict(title=script["title"], picture=picture, previous=previous,
+                mix=min(1.0, (t - switched) / 0.4), faces=drawn, focus=speaker, last=last,
+                props=line.get("show", []), propAge=t - shown_since, who=line["who"] if talking else None,
+                since=t - line["start"], shake=line.get("mood") == "shocked",
+                open=float(env[min(int(t * FPS), len(env) - 1)]), word=word, wordAge=age)
+
+
 def art_state_at(t, script, lines, env):
     index = max([i for i, l in enumerate(lines) if l["start"] <= t] or [0])
     line, art = lines[index], script["art"]
@@ -228,6 +299,14 @@ def render(script_path, out_dir=ROOT / "out"):
         absent = [n for n, p in pictures.items() if not p.exists()]
         if absent:
             raise ValueError(f"artwork missing ({', '.join(absent)}). Run: reel.py art {script['id']}")
+    faces = {}
+    if illustrated:
+        faces = load_faces(script)
+        for scene, names in pictures_by_scene(script).items():
+            for name in names:
+                for who, actor in script["art"]["scenes"][scene]["actors"].items():
+                    if not face_for(faces, name, who, actor):
+                        raise ValueError(f"no face position for {who} in {name}. Run: reel.py art {script['id']}")
     audio, rate, lines = build_timeline(script)
     total = len(audio) / rate
     hop = rate // FPS
@@ -259,8 +338,15 @@ def render(script_path, out_dir=ROOT / "out"):
              "-movflags", "+faststart", "-shortest", str(out)], stdin=subprocess.PIPE)
         for f in range(int(total * FPS)):
             t = f / FPS
-            state = (art_state_at(t, script, lines, env) if illustrated
-                     else state_at(t, script, cast, lines, env))
+            if not illustrated:
+                state = state_at(t, script, cast, lines, env)
+            else:
+                index = max([i for i, l in enumerate(lines) if l["start"] <= t] or [0])
+                scene = next(l["scene"] for l in reversed(lines[: index + 1]) if l.get("scene"))
+                if "picture" in script["art"]["scenes"][scene]:
+                    state = picture_state_at(t, script, lines, env, faces)
+                else:
+                    state = art_state_at(t, script, lines, env)
             page.evaluate("([t,s])=>draw(t,s)", [t, state])
             ff.stdin.write(page.screenshot(type="jpeg", quality=92))
         ff.stdin.close()
