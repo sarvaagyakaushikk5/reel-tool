@@ -2,8 +2,9 @@
   "start_date": "2027-01-11",
   "llm_provider": "anthropic",
   "llm_model": {"gemini": "gemini-flash-latest", "anthropic": "claude-sonnet-5-5"},
-  "graph_api_version": "v25.0",
-  "trial_reels": false,
+  "privacy": "public",
+  "made_for_kids": false,
+  "contains_synthetic_media": true,
   "style": "illustrated",
   "image_model": "gpt-image-2.6-flare",
   "image_quality": "medium"

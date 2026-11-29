@@ -39,30 +39,33 @@ and the automated runs need the repository secret `OPENAI_API_KEY`.
 3. The daily action posts one approved reel. It skips days before `start_date` (config.json).
 
 ## One-time setup
-1. **GitHub**: create a **public** repository and upload this folder (including `.github`).
-   Public is needed because Instagram downloads the video from a release link.
-   Anyone can then see your code, scripts and videos. Never put keys in files.
+1. **GitHub**: create a repository and upload this folder (including `.github`).
+   A private repository also works for YouTube (GitHub limits free minutes for private ones).
+   Never put keys in files other than your local `.env`.
 2. **Gemini key** (or Anthropic key): add as repository secret `GEMINI_API_KEY`
    (Settings → Secrets and variables → Actions). For Anthropic, add `ANTHROPIC_API_KEY`
    and set `llm_provider` to `anthropic` in config.json.
-3. **Instagram**: switch the account to Creator or Business. At developers.facebook.com create
-   an app, add Instagram "API setup with Instagram login", add your account, and generate a
-   token with `instagram_business_basic` and `instagram_business_content_publish`.
-   Add secrets `IG_USER_ID` and `IG_ACCESS_TOKEN`.
-4. **Token refresh**: add secret `GH_SECRETS_TOKEN` (see refresh-token.yml).
+3. **YouTube**: at console.cloud.google.com create a project, enable "YouTube Data API v3",
+   set up the OAuth consent screen (External) and **publish it to "In production"** (in "Testing"
+   the sign-in expires after 7 days). Create an OAuth client of type **Desktop app**.
+4. Add `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` to `.env`, then run
+   `.venv\\Scripts\\python reel.py auth`. It saves `YOUTUBE_REFRESH_TOKEN` to `.env`.
+5. Add the same three names as GitHub repository secrets.
+
+config.json: `privacy` (public, unlisted, private), `made_for_kids` and
+`contains_synthetic_media` are declarations you are responsible for.
 
 ## First live test
-Set `start_date` to today and `trial_reels` to true (if your account has trial reels),
-approve one script, and run "Post today's reel" by hand from the Actions tab.
+Set `start_date` to today and `privacy` to `private`, approve one script, and run
+`reel.py post`. Check it in YouTube Studio, then set `privacy` back to `public` and restore
+`start_date`.
 
-## If a reel is stuck in "posting"
-The publish call failed part-way. Look at Instagram: if it is there, set the status to
+## If a script is stuck in "posting"
+The upload failed part-way. Look in YouTube Studio: if the video is there, set the status to
 `posted`; if not, set it back to `approved`.
 
 ## Not yet verified
-Posting has only been tested against fake replies. In particular, whether Instagram accepts a
-GitHub release link as `video_url` is unknown until the first live test. If it does not,
-swap `host_on_github` in reel/publish.py for another public host (for example Cloudflare R2).
-Caption word timing is estimated from word length, not measured from the audio.
+Uploading has only been tested against fake replies. Caption word timing is estimated from
+word length.
 
 Font: Anton (SIL Open Font License, assets/OFL.txt). Voices: Kokoro (check its licence terms).

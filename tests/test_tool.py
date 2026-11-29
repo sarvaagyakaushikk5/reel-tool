@@ -52,33 +52,44 @@ class ToolTests(unittest.TestCase):
         with mock.patch.object(cli, "render") as r:
             cli.post(today=dt.date(2026, 12, 1)); r.assert_not_called()
 
+    def post_mocks(self, **up):
+        return (mock.patch.object(cli, "render", return_value=Path("x.mp4")),
+                mock.patch.object(pub, "access_token", return_value="t"),
+                mock.patch.object(pub, "upload", **up))
+
     def test_post_once_per_day(self):
         cli.main(["approve", "venus-birthday"])
         day = dt.date(2027, 1, 11)
-        with mock.patch.object(cli, "render", return_value=Path("x.mp4")), \
-             mock.patch.object(pub, "host_on_github", return_value="https://x/v.mp4"), \
-             mock.patch.object(pub, "publish", return_value="123") as p:
+        r, t, u = self.post_mocks(return_value=("vid", "public"))
+        with r, t, u as up:
             cli.post(today=day); cli.post(today=day)
-        self.assertEqual(p.call_count, 1); self.assertEqual(self.status(), "posted")
+        self.assertEqual(up.call_count, 1); self.assertEqual(self.status(), "posted")
 
-    def test_failed_publish_blocks_a_repeat(self):
+    def test_failed_upload_blocks_a_repeat(self):
         cli.main(["approve", "venus-birthday"])
-        with mock.patch.object(cli, "render", return_value=Path("x.mp4")), \
-             mock.patch.object(pub, "host_on_github", return_value="u"), \
-             mock.patch.object(pub, "publish", side_effect=RuntimeError("timeout")):
+        r, t, u = self.post_mocks(side_effect=RuntimeError("timeout"))
+        with r, t, u:
             with self.assertRaises(RuntimeError): cli.post(today=dt.date(2027, 1, 11))
             with self.assertRaises(SystemExit): cli.post(today=dt.date(2027, 1, 12))
         self.assertEqual(self.status(), "posting")
 
-    def test_publish_calls(self):
-        replies = [Fake({"id": "box"}), Fake({"status_code": "IN_PROGRESS"}),
-                   Fake({"status_code": "FINISHED"}), Fake({"id": "media"})]
-        env = {"IG_USER_ID": "42", "IG_ACCESS_TOKEN": "test"}
-        with mock.patch.dict(os.environ, env), mock.patch.object(pub.requests, "request", side_effect=replies) as r:
-            got = pub.publish("https://x/v.mp4", "hi", {"graph_api_version": "v25.0"}, sleep=lambda s: None)
-        self.assertEqual(got, "media")
-        first = r.call_args_list[0].kwargs["data"]
-        self.assertEqual((first["media_type"], first["is_ai_generated"]), ("REELS", "true"))
+    def test_upload_calls(self):
+        video = self.root / "v.mp4"; video.write_bytes(b"1234")
+        config = json.loads((self.root / "config.json").read_text())
+        body = pub.metadata(SAMPLE, config)
+        self.assertEqual(body["status"]["privacyStatus"], "public")
+        start = Fake({}); start.headers = {"Location": "https://upload.example/session"}
+        done = Fake({"id": "vid", "status": {"privacyStatus": "public"}})
+        with mock.patch.object(pub.requests, "post", return_value=start) as p, \
+             mock.patch.object(pub.requests, "put", return_value=done) as put:
+            self.assertEqual(pub.upload(video, body, "t"), ("vid", "public"))
+        self.assertEqual(p.call_args.kwargs["params"]["uploadType"], "resumable")
+        self.assertEqual(put.call_args.args[0], "https://upload.example/session")
+
+    def test_save_env_replaces_only_its_line(self):
+        env = self.root / ".env"; env.write_text("A=1\nYOUTUBE_REFRESH_TOKEN=old\n")
+        pub.save_env("YOUTUBE_REFRESH_TOKEN", "new", env)
+        self.assertEqual(env.read_text(), "A=1\nYOUTUBE_REFRESH_TOKEN=new\n")
 
     def test_illustrated_validation(self):
         art = json.loads((rnd.ROOT / "scripts/stomach-self.json").read_text())

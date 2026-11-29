@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commands: write [n] | art <id> | preview [file] | approve <id>... | post [--dry-run] | status"""
+"""Commands: write [n] | art <id> | preview [file] | approve <id>... | auth | post [--dry-run] | status"""
 import datetime as dt, json, sys
 from pathlib import Path
 from reel.render import ROOT, render, validate
@@ -27,25 +27,28 @@ def post(dry_run=False, today=None):
             return
         stuck = scripts("posting")
         if stuck:
-            raise SystemExit(f"{stuck[0][0].name} is stuck in 'posting'. Check Instagram, then set "
+            raise SystemExit(f"{stuck[0][0].name} is stuck in 'posting'. Check YouTube Studio, then set "
                              "its status to 'posted' or 'approved'.")
     queue = scripts("approved")
     if not queue:
         raise SystemExit("nothing approved to post")
     path, script = queue[0]
     video = render(path)
-    caption = script["caption"] + "\n\n" + " ".join("#" + h.lstrip("#") for h in script.get("hashtags", []))
+    from reel.publish import access_token, metadata, upload
+    body = metadata(script, config)
     if dry_run:
-        print("DRY RUN, nothing posted:", script["id"], "\n" + caption)
+        print("DRY RUN, nothing posted:", script["id"])
+        print(body["snippet"]["title"] + "\n\n" + body["snippet"]["description"])
         return
-    from reel.publish import host_on_github, publish
-    url = host_on_github(video)
-    script["status"] = "posting"  # stops a second post if anything below fails
+    token = access_token()  # fails here, before anything changes, if sign-in is broken
+    script["status"] = "posting"  # stops a second upload if anything below fails
     save(path, script)
-    media_id = publish(url, caption, config)
-    script.update(status="posted", posted_on=today.isoformat(), media_id=media_id)
+    video_id, privacy = upload(video, body, token)
+    script.update(status="posted", posted_on=today.isoformat(), video_id=video_id)
     save(path, script)
-    print("posted", script["id"], media_id)
+    print("posted", script["id"], f"https://youtube.com/shorts/{video_id}")
+    if privacy != config["privacy"]:
+        print(f"WARNING: asked for {config['privacy']} but YouTube set {privacy}. Check YouTube Studio.")
 
 
 def main(args):
@@ -83,6 +86,9 @@ def main(args):
             script.update(status="approved", approved_on=dt.datetime.now(dt.timezone.utc).isoformat())
             save(path, script)
             print("approved", ident)
+    elif cmd == "auth":
+        from reel.publish import authorize
+        authorize()
     elif cmd == "post":
         post("--dry-run" in rest)
     elif cmd == "status":
