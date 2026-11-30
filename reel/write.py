@@ -51,7 +51,7 @@ are added later, so characters never walk around. Changes are edits of the same 
 Reply with only JSON in exactly this shape:
 {{"id":"lowercase-hyphen-slug","title":"short on-screen title","caption":"...","hashtags":["..."],
 "sources":["https://..."],
-"cast":{{"name":{{"voice":"am_puck|af_bella|bm_george|bf_emma","speed":1.05}}}},
+"cast":{{"name":{{"voice":"am_puck|af_bella|bm_george|bf_emma","speed":1.05,"style":"the character's manner of speaking, a few words"}}}},
 "art":{{
  "images":{{
   "main":{{"type":"scene","prompt":"the place in detail, then each character: shape, colour, where it is (left/right) and how it is joined to the place"}},
@@ -59,9 +59,11 @@ Reply with only JSON in exactly this shape:
   "thing":{{"type":"prop","prompt":"a tool or object that appears"}}}},
  "scenes":{{"main":{{"picture":"main","actors":{{"name":{{"look":"short description to find it: colour, shape, side"}}}}}}}}}},
 "lines":[{{"scene":"main","who":"name","text":"...","mood":"neutral|curious|shocked|grumpy|happy",
-"picture":"main_changed","show":[{{"image":"thing","x":0.5,"y":0.35,"h":0.18}}]}}]}}
+"delivery":"how this line is acted, 2-8 words","say":"optional","picture":"main_changed","show":[{{"image":"thing","x":0.5,"y":0.35,"h":0.18}}]}}]}}
 Rules: at most 6 images and 2 scenes. At most 3 characters per scene, large, side by side, not
-overlapping. "picture" is optional and switches the scene to an edited version from that line on.
+overlapping. Write "delivery" for every line and vary the emotion so it sounds acted. "say" is
+only for adding at most 3 sounds like <gasp>, <chuckle>, <sigh> or <short pause>, or CAPITALS for
+stress; its words must be exactly those of "text". "picture" is optional and switches the scene to an edited version from that line on.
 "show" is optional: x, y are the centre and h the height as fractions of the screen. Never describe
 a face."""
 

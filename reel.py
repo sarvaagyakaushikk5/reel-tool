@@ -2,7 +2,8 @@
 """Commands: topics [--add] | write [n] | art <id> | preview [file] | approve <id>... | auth | post [--dry-run] | status"""
 import datetime as dt, json, sys
 from pathlib import Path
-from reel.render import ROOT, face_for, load_faces, pictures_by_scene, render, validate
+from reel.render import ROOT, face_for, load_faces, pictures_by_scene, render, speaker, validate
+from reel.voice import clip_path
 
 
 def scripts(status):
@@ -92,6 +93,11 @@ def main(args):
                     actors = script["art"]["scenes"][scene]["actors"]
                     if not all(face_for(faces, n, who, a) for n in names for who, a in actors.items()):
                         raise SystemExit(f"{ident} has no face positions yet. Run art and preview first.")
+            config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+            if config.get("voice_engine") == "gemini" and not all(
+                    clip_path(script, line, speaker(script, line["who"]), config).exists()
+                    for line in script["lines"]):
+                raise SystemExit(f"{ident} has no voice clips yet. Run preview and listen first.")
             script.update(status="approved", approved_on=dt.datetime.now(dt.timezone.utc).isoformat())
             save(path, script)
             print("approved", ident)

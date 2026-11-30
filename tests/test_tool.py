@@ -21,7 +21,9 @@ class ToolTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         (self.root / "scripts").mkdir()
-        shutil.copy(rnd.ROOT / "config.json", self.root)
+        config = json.loads((rnd.ROOT / "config.json").read_text())
+        config.update(voice_engine="kokoro", start_date="2027-01-11")  # tests do not depend on local settings
+        (self.root / "config.json").write_text(json.dumps(config))
         self.patch = mock.patch.object(cli, "ROOT", self.root); self.patch.start()
         self.path = self.root / "scripts/venus-birthday.json"
         cli.save(self.path, SAMPLE)
@@ -161,6 +163,35 @@ class ToolTests(unittest.TestCase):
         self.assertNotIn("Title c", ask.call_args[0][0])  # too long to be a Short
         self.assertEqual((self.root / "topics.txt").read_text().splitlines(),
                          ["# header", "Why cats purr when relaxed", "Why ice floats on water"])
+
+    def test_gemini_voice_is_saved_and_reused(self):
+        from reel import voice
+        import base64, io
+        import numpy as np
+        import soundfile as sf
+        buf = io.BytesIO(); sf.write(buf, np.full(2400, 0.2, dtype="float32"), 24000, format="WAV")
+        reply = Fake({"steps": [{"type": "model_output", "content": [
+            {"type": "audio", "data": base64.b64encode(buf.getvalue()).decode()}]}]})
+        script, line = {"id": "x"}, {"who": "wall", "text": "Watch this.", "mood": "grumpy"}
+        member, config = {"voice": "bm_george", "style": "gruff"}, {}
+        with mock.patch.object(voice, "ROOT", self.root), mock.patch("reel.write.load_env"), \
+             mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}), \
+             mock.patch.object(voice.requests, "post", return_value=reply) as post:
+            voice.gemini_line(script, line, member, config)
+            audio, rate = voice.gemini_line(script, line, member, config)
+        self.assertEqual((post.call_count, rate), (1, 24000))
+        sent = post.call_args.kwargs["json"]
+        self.assertEqual(sent["generation_config"]["speech_config"], [{"voice": "Algenib"}])
+        self.assertIn("gruff; grumpy", sent["input"][0]["content"][0]["annotations"][0]["style"])
+        with mock.patch.object(voice, "ROOT", self.root), mock.patch("reel.write.load_env"), \
+             mock.patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(ValueError):
+                voice.gemini_line(script, dict(line, delivery="calm"), member, config)
+
+    def test_say_must_match_text(self):
+        rnd.validate_acting({"lines": [{"text": "Nice try.", "say": "<chuckle> NICE try."}]})
+        with self.assertRaises(ValueError):
+            rnd.validate_acting({"lines": [{"text": "Nice try.", "say": "Bad try."}]})
 
 
 if __name__ == "__main__":

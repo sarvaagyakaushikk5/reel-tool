@@ -50,6 +50,16 @@ transcripts or footage. Check each topic and every script before approving.
 Change what it searches with `"finder"` in `config.json`: `queries`, `min_views`,
 `published_within_days`. Each query uses one of the 100 searches YouTube allows per day.
 
+## Voices
+`"voice_engine": "gemini"` in `config.json` uses Gemini speech, which acts each line from its mood.
+It needs `GEMINI_API_KEY` in `.env` (from aistudio.google.com). `preview` makes the clips and saves
+them in `voices\`; commit that folder, so the posting job uses the same takes without a key.
+- Direct a line with `"delivery": "terrified whisper"`; add sounds with
+  `"say": "<gasp> Slime? That's your whole plan?"` (same words as `text`).
+- A character can have `"gemini_voice": "Charon"` and `"style": "gruff old guard"`.
+- For a new take, delete `voices\<id>` and preview again.
+- `"voice_engine": "kokoro"` goes back to the free local voices.
+
 ## Weekly routine
 1. Sunday: the "Write this week's drafts" action creates drafts and preview videos.
 2. You download the previews, open each script, **check every fact against its sources**,

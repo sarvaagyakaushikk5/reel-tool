@@ -6,6 +6,8 @@
   "made_for_kids": false,
   "contains_synthetic_media": true,
   "style": "illustrated",
+  "voice_engine": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
   "image_model": "gpt-image-2.6-flare",
   "image_quality": "medium"
 }

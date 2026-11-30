@@ -3,6 +3,7 @@ import base64, json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 import soundfile as sf
+from . import voice as voices
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS, GAP = 30, 0.16
@@ -78,7 +79,23 @@ def validate_art(script):
     return errors
 
 
+def spoken_words(text):
+    return re.findall(r"[a-z0-9']+", re.sub(r"<[^<>]*>", " ", text).lower())
+
+
+def validate_acting(script):
+    errors = []
+    for n, line in enumerate(script.get("lines", []), 1):
+        if "say" in line and spoken_words(str(line["say"])) != spoken_words(str(line.get("text", ""))):
+            errors.append(f"line {n}: 'say' must use the same words as 'text' (only <tags> and capitals differ)")
+        if len(str(line.get("delivery", ""))) > 120:
+            errors.append(f"line {n}: 'delivery' is too long")
+    if errors:
+        raise ValueError("; ".join(errors))
+
+
 def validate(script):
+    validate_acting(script)
     errors = []
     for key in ("id", "title", "caption", "lines", "sources"):
         if not script.get(key):
@@ -120,10 +137,7 @@ def speak(text, voice, speed):
         from kokoro_onnx import Kokoro
         _tts = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
     audio, rate = _tts.create(text, voice=voice, speed=speed, lang="en-us")
-    loud = np.flatnonzero(np.abs(audio) > 0.01)
-    if loud.size:  # trim silence so lines snap together
-        audio = audio[max(0, loud[0] - 400): loud[-1] + 1200]
-    return audio, rate
+    return voices.trim(audio), rate
 
 
 def word_times(text, start, length):
@@ -138,16 +152,25 @@ def word_times(text, start, length):
     return out
 
 
+def speaker(script, who):
+    """Voice settings for one character."""
+    if script.get("art"):
+        member = script.get("cast", {}).get(who, {})
+        return {"voice": "am_puck", "speed": 1.05, **member}
+    voice, speed = HOSTS.get(who) or (script["guest"].get("voice", "bf_emma"), 1.05)
+    return {"voice": voice, "speed": speed}
+
+
 def build_timeline(script):
+    config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     chunks, lines, rate, t = [], [], 24000, 0.0
     for line in script["lines"]:
-        who = line["who"]
-        if script.get("art"):
-            member = script.get("cast", {}).get(who, {})
-            voice, speed = member.get("voice", "am_puck"), float(member.get("speed", 1.05))
+        member = speaker(script, line["who"])
+        if config.get("voice_engine") == "gemini":
+            audio, rate = voices.gemini_line(script, line, member, config)
+            audio = voices.trim(audio)
         else:
-            voice, speed = HOSTS.get(who) or (script["guest"].get("voice", "bf_emma"), 1.05)
-        audio, rate = speak(line["text"], voice, speed)
+            audio, rate = speak(line["text"], member["voice"], float(member["speed"]))
         pop_t = np.arange(int(rate * 0.07)) / rate  # soft pop on each new speaker
         pop = 0.12 * np.sin(2 * np.pi * (500 * pop_t + 3000 * pop_t**2)) * np.exp(-pop_t * 45)
         audio = audio.copy()
