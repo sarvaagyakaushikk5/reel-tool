@@ -1,0 +1,135 @@
+{
+ "id": "why-sky-blue-sunset-red",
+ "status": "draft",
+ "topic": "Why the sky is blue but sunsets are red",
+ "title": "Blue Sky, Red Sunset",
+ "caption": "Air scatters blue light all day. At sunset the sunlight has to cross much more air, so the blue is scattered out of the beam and red and orange are left.",
+ "hashtags": [
+  "#science",
+  "#sky",
+  "#sunset",
+  "#physics",
+  "#cartoon"
+ ],
+ "sources": [
+  "https://spaceplace.nasa.gov/blue-sky/en/",
+  "https://www.weather.gov/jetstream/color",
+  "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html",
+  "https://www.britannica.com/science/Rayleigh-scattering"
+ ],
+ "cast": {
+  "Air": {
+   "voice": "af_bella",
+   "speed": 1.05,
+   "style": "sassy, defensive, proud of her work"
+  },
+  "Sun": {
+   "voice": "bm_george",
+   "speed": 1.0,
+   "style": "warm, a bit smug, dramatic"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Illustrated cartoon daytime landscape: a bright blue sky over green rolling hills, wide framing. Left side: a big round glowing yellow-white Sun with short rays, high in the sky, no face. Right side: a big swirling cluster of translucent light-blue air molecules, drawn as little paired bubbles, rising up from the hilltop like a soft column of air and joined to the hill at its base, no face. Plenty of open sky between them."
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "Same picture at sunset: the sky is a gradient of deep orange, red and pink with a hint of purple at the top. The Sun is now larger, orange-red, and low on the left, half sitting on the hills. The air molecule cluster on the right is the same but glows warm orange and pink."
+   },
+   "spectrum": {
+    "type": "prop",
+    "prompt": "A small horizontal rainbow band of colors from violet through blue, green, yellow and orange to red, with soft glow, on a transparent background"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "Sun": {
+      "look": "big round yellow-white sun on the left"
+     },
+     "Air": {
+      "look": "swirling cluster of light-blue translucent molecule bubbles on the right"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "Air",
+   "text": "Stop calling me empty! I'm bouncing your light around all day, Sun.",
+   "mood": "grumpy",
+   "delivery": "fed up, snappy, mid-argument",
+   "say": "Stop calling me EMPTY! I'm bouncing your light around all day, Sun."
+  },
+  {
+   "scene": "main",
+   "who": "Sun",
+   "text": "My light looks white, but it's every color mixed.",
+   "mood": "neutral",
+   "delivery": "smug, explaining slowly",
+   "show": [
+    {
+     "image": "spectrum",
+     "x": 0.5,
+     "y": 0.2,
+     "h": 0.1
+    }
+   ]
+  },
+  {
+   "scene": "main",
+   "who": "Air",
+   "text": "And I scatter short blue waves far more than long red ones.",
+   "mood": "happy",
+   "delivery": "proud, tapping own chest",
+   "say": "And I scatter short blue waves far MORE than long red ones."
+  },
+  {
+   "scene": "main",
+   "who": "Sun",
+   "text": "Violet is even shorter. Why isn't the sky violet?",
+   "mood": "curious",
+   "delivery": "suspicious, raised eyebrow tone"
+  },
+  {
+   "scene": "main",
+   "who": "Air",
+   "text": "You send less of it, my high layers absorb some, and eyes barely see it.",
+   "mood": "neutral",
+   "delivery": "matter-of-fact, ticking off points",
+   "say": "You send less of it, <short pause> my high layers absorb some, and eyes barely see it."
+  },
+  {
+   "scene": "main",
+   "who": "Sun",
+   "text": "Fine. But at sunset I'm low, so my light crosses much more of you.",
+   "mood": "curious",
+   "delivery": "slow, dramatic, sinking low",
+   "picture": "main_changed",
+   "say": "Fine. But at sunset I'm low, <short pause> so my light crosses much MORE of you."
+  },
+  {
+   "scene": "main",
+   "who": "Air",
+   "text": "Right! Most blue scatters away from that beam, leaving orange and red.",
+   "mood": "shocked",
+   "delivery": "excited realization, delighted",
+   "say": "<gasp> Right! Most blue scatters away from that beam, leaving orange and red."
+  },
+  {
+   "scene": "main",
+   "who": "Sun",
+   "text": "So sunsets glow red.",
+   "mood": "happy",
+   "delivery": "satisfied, soft and warm, with a sigh",
+   "say": "<chuckle> So sunsets glow red."
+  }
+ ]
+}

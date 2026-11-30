@@ -1,0 +1,148 @@
+{
+ "id": "why-honey-almost-never-spoils",
+ "status": "draft",
+ "topic": "Why honey almost never spoils",
+ "title": "Why Honey Almost Never Spoils",
+ "caption": "Honey is about 80% sugar and under 20% water, so microbes dry out in it. Bee enzymes add a little hydrogen peroxide when honey is diluted. Sealed honey keeps for years. Open honey can absorb moisture and ferment. Honey is not safe for babies under 1 year.",
+ "hashtags": [
+  "#honey",
+  "#science",
+  "#foodscience",
+  "#microbiology",
+  "#didyouknow",
+  "#cartoon"
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+  "https://www.cdc.gov/botulism/"
+ ],
+ "cast": {
+  "Microbe": {
+   "voice": "bm_george",
+   "speed": 1.05,
+   "style": "panicky, whiny, dramatic"
+  },
+  "Honey": {
+   "voice": "af_bella",
+   "speed": 1.0,
+   "style": "smug, slow, syrupy cool"
+  },
+  "Enzyme": {
+   "voice": "bf_emma",
+   "speed": 1.08,
+   "style": "brisk, proud, chirpy know-it-all"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Illustrated cartoon close-up inside a big glass honey jar on a sunny kitchen shelf, warm amber glow, hexagon patterns faintly on the glass. The honey fills the whole lower frame with a smooth glossy surface. Left: a plump green bacterium-shaped capsule with little hair-like fibres, no face, stuck fast in the honey surface up to its middle, looking plump and healthy. Center: a large, glossy golden honey dollop, a rounded mound rising from the honey surface and slowly dripping, part of the honey itself, no face. Right: a small round pale-gold bubbly blob with tiny glowing sparkles, half-sunk in the honey and joined to it, no face. No text.",
+    "aspect": "vertical"
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "Only change: the green bacterium on the left is now shrivelled, wrinkled, pale grey-green and flattened like a dried raisin, still stuck in the honey. The pale-gold blob on the right sparkles brighter with a few tiny bubbles around it. A glass lid is now sealed on the jar top edge at the top of the picture."
+   },
+   "thing": {
+    "type": "prop",
+    "prompt": "A single cartoon water droplet, blue, glossy, with a small highlight, simple sticker style on a plain background"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "Microbe": {
+      "look": "green plump capsule with hair-like fibres, left, stuck in the honey"
+     },
+     "Honey": {
+      "look": "large golden glossy honey mound in the center"
+     },
+     "Enzyme": {
+      "look": "small pale-gold bubbly blob with sparkles, right"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "Microbe",
+   "text": "Why am I shriveling?! I just landed in this jar!",
+   "mood": "shocked",
+   "delivery": "panicked, squeaky, flailing",
+   "say": "Why am I SHRIVELING?! I just landed in this jar!"
+  },
+  {
+   "scene": "main",
+   "who": "Honey",
+   "text": "You landed in me. Sweet, right?",
+   "mood": "happy",
+   "delivery": "smug, slow, amused",
+   "say": "<chuckle> You landed in me. Sweet, right?"
+  },
+  {
+   "scene": "main",
+   "who": "Honey",
+   "text": "I'm about eighty percent sugar, and under twenty percent water.",
+   "mood": "neutral",
+   "delivery": "calm, matter-of-fact boast"
+  },
+  {
+   "scene": "main",
+   "who": "Microbe",
+   "text": "So? I need water to grow!",
+   "mood": "grumpy",
+   "delivery": "defensive, whiny"
+  },
+  {
+   "scene": "main",
+   "who": "Honey",
+   "text": "Exactly. My sugar grabs your water.",
+   "mood": "happy",
+   "delivery": "cool, a little menacing",
+   "picture": "main_changed",
+   "show": [
+    {
+     "image": "thing",
+     "x": 0.5,
+     "y": 0.3,
+     "h": 0.16
+    }
+   ]
+  },
+  {
+   "scene": "main",
+   "who": "Enzyme",
+   "text": "And I'm a bee enzyme. Watered-down honey? I make germ-fighting hydrogen peroxide.",
+   "mood": "curious",
+   "delivery": "chirpy, proud, quick"
+  },
+  {
+   "scene": "main",
+   "who": "Microbe",
+   "text": "I'm turning into a raisin.",
+   "mood": "shocked",
+   "delivery": "weak, fading, dramatic",
+   "say": "<sigh> I'm turning into a raisin."
+  },
+  {
+   "scene": "main",
+   "who": "Honey",
+   "text": "Keep me sealed, and I last for years. Leave me open, and I soak up moisture and can ferment.",
+   "mood": "neutral",
+   "delivery": "warning, steady, teacherly"
+  },
+  {
+   "scene": "main",
+   "who": "Honey",
+   "text": "Also, no honey for babies under one year.",
+   "mood": "grumpy",
+   "delivery": "serious, firm, final",
+   "say": "Also, NO honey for babies under one year."
+  }
+ ]
+}

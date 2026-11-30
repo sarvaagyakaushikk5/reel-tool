@@ -1,0 +1,149 @@
+{
+ "id": "wombat-cube-poo",
+ "status": "draft",
+ "topic": "Why wombats make cube-shaped poo",
+ "title": "Why Wombat Poo Is Cubic",
+ "caption": "Wombats really do make cube-shaped poo. Researchers found that the wombat's intestine stretches unevenly, which folds the poo into cubes before it leaves the body. Why they do it is still a theory: stacking cubes on rocks and logs may help mark territory.",
+ "hashtags": [
+  "wombat",
+  "cubepoo",
+  "animalfacts",
+  "science",
+  "cartoon"
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/smart-news/how-wombats-make-cube-shaped-poop-180978043/",
+  "https://pubs.rsc.org/en/journals/journalissues/sm"
+ ],
+ "cast": {
+  "poo": {
+   "voice": "am_puck",
+   "speed": 1.1,
+   "style": "squeaky, dramatic, complains a lot"
+  },
+  "intestine": {
+   "voice": "bf_emma",
+   "speed": 1.05,
+   "style": "dry, smug, knows best"
+  },
+  "rock": {
+   "voice": "bm_george",
+   "speed": 1.0,
+   "style": "slow, posh, a little pleased with itself"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Cartoon cutaway inside a wombat's belly, warm pink background with soft tissue shapes. A big curved pink intestine tube runs across the lower half of the picture. On the LEFT, the tube wall is a large, thick, rubbery section with one stiff ridged band and one thin stretchy band, and it is part of the tube. On the RIGHT, a round, soft brown lump of poo sits squeezed inside the tube's wide end, touching the tube walls. Illustrated children's cartoon style, no faces.",
+    "text_free": true
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "Only change: the brown lump on the right is now a neat brown cube with sharp corners, sitting in the same place in the tube. The tube walls near it look pressed into square shape."
+   },
+   "outside": {
+    "type": "scene",
+    "prompt": "Cartoon Australian bush at dusk, with a pale blue-orange sky and dry grass. On the LEFT, a large grey-brown rounded rock sits in the grass, as part of the ground. On the RIGHT, a tidy stack of five brown cubes of poo sits on a flat flat-topped low log growing out of the ground, close to the rock but not touching it. Illustrated children's cartoon style, no faces."
+   },
+   "thing": {
+    "type": "prop",
+    "prompt": "A swirly cartoon scent cloud, three wavy greenish-yellow lines curling upward, transparent background"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "poo": {
+      "look": "brown poo lump on the right inside the tube"
+     },
+     "intestine": {
+      "look": "big pink intestine tube wall on the left with ridged band"
+     }
+    }
+   },
+   "outside": {
+    "picture": "outside",
+    "actors": {
+     "rock": {
+      "look": "large grey-brown rock on the left"
+     },
+     "poo": {
+      "look": "stack of brown cubes on the log on the right"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "poo",
+   "text": "Stop squeezing me! I came in round, and I'm leaving with corners!",
+   "mood": "shocked",
+   "delivery": "panicked, squeaky protest"
+  },
+  {
+   "scene": "main",
+   "who": "intestine",
+   "text": "Not my fault. My wall is stiff in some places and stretchy in others.",
+   "mood": "grumpy",
+   "delivery": "flat, unimpressed shrug"
+  },
+  {
+   "scene": "main",
+   "who": "intestine",
+   "text": "Squeeze after squeeze, that uneven stretch folds you into a cube.",
+   "mood": "happy",
+   "delivery": "smug, pleased with the result",
+   "picture": "main_changed"
+  },
+  {
+   "scene": "main",
+   "who": "poo",
+   "text": "But the exit is round!",
+   "mood": "curious",
+   "delivery": "confused, puzzled question"
+  },
+  {
+   "scene": "main",
+   "who": "intestine",
+   "text": "The shape is set before the exit. Scientists tested real wombat intestines.",
+   "mood": "neutral",
+   "delivery": "calm, matter-of-fact explanation"
+  },
+  {
+   "scene": "outside",
+   "who": "rock",
+   "text": "Finally. Cubes don't roll off me, so wombats stack them here.",
+   "mood": "happy",
+   "delivery": "slow, posh, content"
+  },
+  {
+   "scene": "outside",
+   "who": "rock",
+   "text": "Scientists think the stacks mark territory. That's still a theory.",
+   "mood": "neutral",
+   "delivery": "careful, honest aside",
+   "show": [
+    {
+     "image": "thing",
+     "x": 0.72,
+     "y": 0.22,
+     "h": 0.18
+    }
+   ]
+  },
+  {
+   "scene": "outside",
+   "who": "poo",
+   "text": "Whatever. Eighty to a hundred of us leave every night!",
+   "mood": "happy",
+   "delivery": "cheeky, proud boast",
+   "say": "<chuckle> Whatever. Eighty to a hundred of us leave every night!"
+  }
+ ]
+}
