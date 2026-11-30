@@ -38,10 +38,14 @@ def request_speech(text, voice, style, model):
     for attempt in range(6):
         r = requests.post(URL, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
                           json=body, timeout=180)
-        if r.status_code not in (429, 500, 503) or attempt == 5:
+        daily = r.status_code == 429 and "per day" in r.text
+        if daily or r.status_code not in (429, 500, 503) or attempt == 5:
             break
         print(f"  voice service busy ({r.status_code}), waiting 30 s ...", flush=True)
         time.sleep(30)
+    if daily:  # ValueError lets preview skip this video and carry on; finished clips stay saved
+        raise ValueError("Gemini's daily voice limit is used up. Clips made so far are saved: run "
+                         "preview again after the reset, or enable billing in Google AI Studio")
     if not r.ok:
         raise SystemExit(f"Gemini voice error {r.status_code}: {r.text[:600]}")
     for step in r.json().get("steps", []):

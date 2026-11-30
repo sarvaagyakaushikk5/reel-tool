@@ -188,6 +188,16 @@ class ToolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 voice.gemini_line(script, dict(line, delivery="calm"), member, config)
 
+    def test_daily_voice_limit_skips_without_waiting(self):
+        from reel import voice
+        reply = mock.Mock(status_code=429, ok=False, text="limit: 10 requests per day on Free Tier")
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}), \
+             mock.patch.object(voice.requests, "post", return_value=reply) as post, \
+             mock.patch.object(voice.time, "sleep") as sleep:
+            with self.assertRaises(ValueError):
+                voice.request_speech("Hi.", "Puck", "calm", "m")
+        self.assertEqual((post.call_count, sleep.call_count), (1, 0))
+
     def test_say_must_match_text(self):
         rnd.validate_acting({"lines": [{"text": "Nice try.", "say": "<chuckle> NICE try."}]})
         with self.assertRaises(ValueError):
