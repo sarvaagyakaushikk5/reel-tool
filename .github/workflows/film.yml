@@ -35,14 +35,31 @@ jobs:
       # lemo-opuscar needs ffmpeg 7+. apt on Ubuntu 24.04 gives 6.1, which its
       # README calls out by name as too old, so take a static build instead.
       # post.yml and write.yml keep using apt ffmpeg; they are fine on 6.1.
+      # Hosted on GitHub rather than a personal site, which returned an HTML
+      # error page once and failed with a cryptic "File format not recognized".
       - name: Install ffmpeg 7+ (static)
         run: |
-          curl -fsSL -o /tmp/ffmpeg.tar.xz \
-            https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          set -euo pipefail
+          url=https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          curl -fsSL --retry 3 --retry-all-errors --max-time 300 -o /tmp/ffmpeg.tar.xz "$url"
+          # Check it really is an xz archive, so a bad download says so plainly.
+          if ! head -c 6 /tmp/ffmpeg.tar.xz | od -An -tx1 | grep -q 'fd 37 7a 58 5a 00'; then
+            echo "::error::Download was not an xz archive. It starts with:"
+            head -c 300 /tmp/ffmpeg.tar.xz; exit 1
+          fi
           mkdir -p /tmp/ffmpeg
           tar -xJf /tmp/ffmpeg.tar.xz -C /tmp/ffmpeg --strip-components=1
-          sudo install -m 755 /tmp/ffmpeg/ffmpeg /tmp/ffmpeg/ffprobe /usr/local/bin/
-          ffmpeg -version | head -1
+          sudo install -m 755 /tmp/ffmpeg/bin/ffmpeg /tmp/ffmpeg/bin/ffprobe /usr/local/bin/
+          line=$(ffmpeg -version | head -1); echo "$line"
+          # Release builds say "version n7.1"; git-master builds say "version N-1234-g...".
+          case "$line" in
+            *"version n"[0-9]*) major=$(printf '%s' "$line" | sed -E 's/.*version n([0-9]+).*/\1/') ;;
+            *"version N-"*)     major=99 ;;
+            *)                  major=0  ;;
+          esac
+          if [ "${major:-0}" -lt 7 ]; then
+            echo "::error::ffmpeg major version $major is too old; lemo-opuscar needs 7+"; exit 1
+          fi
 
       # The skill clones its library here on first use and shares it across films.
       - name: Cache the lemo-opuscar library
