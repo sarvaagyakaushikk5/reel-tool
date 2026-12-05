@@ -67,6 +67,9 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Keeps the Claude GitHub App out of it: this job does no GitHub work,
+          # it only renders a video. Without this the action demands the app.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           plugin_marketplaces: "https://github.com/lemomo-ai/lemo-opuscar.git"
           plugins: "lemo-opuscar@lemolab"
           prompt: ${{ steps.brief.outputs.prompt }}
