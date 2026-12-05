@@ -1,6 +1,7 @@
 name: Write this week's drafts
 on:
-  schedule: [{cron: "23 4 * * 0"}]   # Sundays, about 09:53 IST
+  # Paused 2026-12-06: film.yml makes the shorts now. Uncomment to restart the weekly run.
+  # schedule: [{cron: "23 4 * * 0"}]   # Sundays, about 09:53 IST
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: reel-state}
