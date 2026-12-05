@@ -1,19 +1,26 @@
 # One topic per line. The writer takes the first line that has no script yet.
-Why tsunami waves grow taller as they reach the shore
-What causes El Niño and how it changes weather worldwide
-How the Moon formed according to the giant impact hypothesis
-How a jet engine produces thrust
-Why water pressure increases with depth
+# Ordered for 30-second films: one mechanism and one clear visual first,
+# multi-stage subjects further down.
+
+Why metal feels colder than wood in the same room
 Why atoms never truly touch when you touch an object
 Why spicy food feels hot even though it isn't
-How an underwater explosion can break a ship without touching it
+How an eraser removes pencil marks
+Why water pressure increases with depth
 How fireworks produce different colors
+Why tsunami waves grow taller as they reach the shore
 How bulletproof vests stop bullets
+Why the Moon is slowly moving away from Earth
+How the Moon formed according to the giant impact hypothesis
+Why potholes keep reappearing on repaired roads
+How a jet engine produces thrust
+How a hen forms an egg
+How an underwater explosion can break a ship without touching it
 How engineers build tunnels beneath rivers
 How nuclear reactors generate electricity
-Why potholes keep reappearing on repaired roads
-How an eraser removes pencil marks
-How a hen forms an egg
+What causes El Niño and how it changes weather worldwide
+
+# Already made - kept here so nothing picks them up twice.
 Why an octopus has three hearts
 Why honey almost never spoils
 Why wombats make cube-shaped poo
@@ -21,5 +28,3 @@ Why the sky is blue but sunsets are red
 Why ice floats on water
 Why bananas are slightly radioactive
 Why cats can usually land on their feet
-Why metal feels colder than wood in the same room
-Why the Moon is slowly moving away from Earth
