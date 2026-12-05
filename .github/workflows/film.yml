@@ -1,0 +1,105 @@
+name: Post a Claude film
+
+# Off unless the repository variable ENABLE_CLAUDE_FILM is set to 1
+# (Settings -> Secrets and variables -> Actions -> Variables).
+# The cron runs daily; the job itself decides whether today is a film day,
+# from film.every_days in config.json. A skipped run costs about a minute.
+
+on:
+  schedule: [{cron: "19 20 * * *"}]   # 01:49 IST; GitHub may start it late
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Make a film now, ignoring the every_days interval"
+        type: boolean
+        default: false
+
+permissions: {contents: write, id-token: write}
+
+# Deliberately NOT reel-state: a 30-60 minute render must never queue behind,
+# or hold up, the daily post.yml job.
+concurrency: {group: reel-film}
+
+jobs:
+  film:
+    if: vars.ENABLE_CLAUDE_FILM == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+
+      # lemo-opuscar needs ffmpeg 7+. apt on Ubuntu 24.04 gives 6.1, which its
+      # README calls out by name as too old, so take a static build instead.
+      # post.yml and write.yml keep using apt ffmpeg; they are fine on 6.1.
+      - name: Install ffmpeg 7+ (static)
+        run: |
+          curl -fsSL -o /tmp/ffmpeg.tar.xz \
+            https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          mkdir -p /tmp/ffmpeg
+          tar -xJf /tmp/ffmpeg.tar.xz -C /tmp/ffmpeg --strip-components=1
+          sudo install -m 755 /tmp/ffmpeg/ffmpeg /tmp/ffmpeg/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
+
+      # The skill clones its library here on first use and shares it across films.
+      - name: Cache the lemo-opuscar library
+        uses: actions/cache@v4
+        with:
+          path: ~/lemo-opuscar
+          key: lemo-opuscar-library-v1
+
+      # Only what reel/publish.py needs. Playwright and the 350 MB voice model are
+      # imported lazily, so setup.sh is not needed here.
+      - run: pip install numpy soundfile requests
+
+      - name: Pick the topic and write the brief
+        id: brief
+        run: python reel.py film-brief ${{ inputs.force && '--force' || '' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FILM_ENABLED: ${{ vars.ENABLE_CLAUDE_FILM }}
+
+      - name: Make the film with Claude Code
+        if: steps.brief.outputs.go == '1'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: "https://github.com/lemomo-ai/lemo-opuscar.git"
+          plugins: "lemo-opuscar@lemolab"
+          prompt: ${{ steps.brief.outputs.prompt }}
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode bypassPermissions
+            --max-turns 400
+
+      - name: Upload the film to YouTube
+        if: steps.brief.outputs.go == '1'
+        run: python reel.py film-post
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+
+      # Kept even when a step fails, so a broken render is still inspectable.
+      - name: Keep the film and the brief
+        if: always() && steps.brief.outputs.go == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: film
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            films/
+            out/film_prompt.txt
+            **/*.mp4
+
+      - name: Record what was posted
+        if: always() && steps.brief.outputs.go == '1'
+        run: |
+          git config user.name reel-bot
+          git config user.email reel-bot@users.noreply.github.com
+          git add films
+          git diff --cached --quiet || { git commit -m "Record posted film" && git pull --rebase && git push; }

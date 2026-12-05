@@ -92,6 +92,63 @@ Set `start_date` to today and `privacy` to `private`, approve one script, and ru
 The upload failed part-way. Look in YouTube Studio: if the video is there, set the status to
 `posted`; if not, set it back to `approved`.
 
+## Claude films (lemo-opuscar)
+
+A second, independent way to make a short: Claude Code directs and renders a film in code using
+the [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) skill. It shares `topics.txt` and
+`reel/publish.py` with the illustrated pipeline and nothing else. `scripts/`, `post.yml` and
+`write.yml` are untouched; films keep their own state in `films/`.
+
+Off by default. To turn it on, set the repository **variable** `ENABLE_CLAUDE_FILM` to `1`
+(Settings -> Secrets and variables -> Actions -> Variables). Unset it and the job stops running.
+
+One-time setup:
+
+1. `claude setup-token` on your own machine, then save the result as the repository **secret**
+   `CLAUDE_CODE_OAUTH_TOKEN`. This bills to your Claude subscription, not the Anthropic API.
+   The token belongs to whoever ran the command.
+2. Set `film.brief_model` in `config.json` to an OpenAI model you actually have.
+3. `ENABLE_CLAUDE_FILM=1`, then run the workflow by hand once (Actions -> Post a Claude film ->
+   Run workflow -> tick "force") before trusting the schedule.
+
+How a run goes:
+
+- `python reel.py film-brief` decides whether today is a film day (`film.every_days`), takes the
+  next unused line of `topics.txt`, picks the least recently used style, and asks OpenAI for the
+  brief plus the YouTube metadata. It writes `films/pending.json` and `out/film_prompt.txt`.
+- `claude-code-action` installs the plugin and runs `/lemo-opuscar:lemo-opuscar` with that brief.
+- `python reel.py film-post` finds the largest mp4 in the project folder and uploads it as
+  **unlisted**, so you review it and make it public yourself.
+
+`config.json` -> `film`:
+
+| key | default | what it does |
+| --- | --- | --- |
+| `enabled` | `false` | local switch; the `ENABLE_CLAUDE_FILM` variable overrides it |
+| `every_days` | `2` | the cron runs daily, this decides which days make a film |
+| `seconds` | `30` | target length |
+| `width` / `height` | `720` / `1280` | vertical, for Shorts |
+| `narration` | `false` | `true` adds a narrator, and a good deal of render time |
+| `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
+| `brief_model` | `"gpt-5-mini"` | the OpenAI model that writes the brief |
+| `styles` | 15 flat 2D styles | the pool it rotates through |
+
+Why only 15 of the library's 99 styles: the pool leaves out WebGL scenes, point clouds and the
+three styles needing an image generator, which is what keeps a render near 30 minutes rather
+than 60+. Add more by listing their folder names in `film.styles`.
+
+Costs and limits, roughly: 30-60 minutes of Actions time per film (free and unlimited on a public
+repo; 2,000 minutes/month free on a private one), plus a long agentic run against your Claude
+plan. On Pro, every other day with Sonnet is about the ceiling; daily will hit rate limits.
+
+Licence: films you make with the library are yours, commercial use included. Third-party material
+inside them, such as sample-library music, keeps its own terms, so `film-post` copies any
+`CREDITS` file the library writes to `films/<id>-CREDITS.txt`.
+
+Fragile bit: the skill is written for a person who answers one round of questions. The generated
+brief tells it to ask nothing and assume defaults. If a run stalls or produces no mp4, read
+`out/film_prompt.txt` in the run's artifact first.
+
 ## Not yet verified
 Uploading has only been tested against fake replies. Caption word timing is estimated from
 word length.

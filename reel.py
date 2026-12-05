@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Commands: topics [--add] | write [n] | art <id> | preview [file] | approve <id>... | auth | post [--dry-run] | status"""
+"""Commands: topics [--add] | write [n] | art <id> | preview [file] | approve <id>... | auth |
+post [--dry-run] | status | film-brief [--force] | film-post [--dry-run]"""
 import datetime as dt, json, sys
 from pathlib import Path
 from reel.render import ROOT, face_for, load_faces, pictures_by_scene, render, speaker, validate
@@ -67,7 +68,10 @@ def main(args):
             raise SystemExit("say which script: reel.py art <id>   (or --all-drafts)")
         for name in targets:
             path = Path(name) if name.endswith(".json") else ROOT / "scripts" / f"{name}.json"
-            make(path)
+            try:
+                make(path)
+            except ValueError as e:  # one refused or broken script must not stop the others
+                print(f"skipped {path.stem}: {e}")
     elif cmd == "preview":
         for p in rest or [str(p) for p, _ in scripts("draft")]:
             if not p.endswith(".json"):
@@ -106,6 +110,12 @@ def main(args):
         authorize()
     elif cmd == "post":
         post("--dry-run" in rest)
+    elif cmd == "film-brief":
+        from reel.film import brief
+        brief(force="--force" in rest)
+    elif cmd == "film-post":
+        from reel.film import film_post
+        film_post("--dry-run" in rest)
     elif cmd == "status":
         for status in ("draft", "approved", "posting", "posted"):
             print(f"{status:9}", [s["id"] for _, s in scripts(status)])

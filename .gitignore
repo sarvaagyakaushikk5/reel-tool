@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 Claude outputs/
 .env.*
+films/pending.json
