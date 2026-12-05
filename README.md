@@ -107,7 +107,7 @@ One-time setup:
 1. `claude setup-token` on your own machine, then save the result as the repository **secret**
    `CLAUDE_CODE_OAUTH_TOKEN`. This bills to your Claude subscription, not the Anthropic API.
    The token belongs to whoever ran the command.
-2. Set `film.brief_model` in `config.json` to an OpenAI model you actually have.
+2. Check that `film.brief_model` in `config.json` (`gpt-6.2-sol`) is reachable with your key.
 3. `ENABLE_CLAUDE_FILM=1`, then run the workflow by hand once (Actions -> Post a Claude film ->
    Run workflow -> tick "force") before trusting the schedule.
 
@@ -130,7 +130,7 @@ How a run goes:
 | `width` / `height` | `720` / `1280` | vertical, for Shorts |
 | `narration` | `false` | `true` adds a narrator, and a good deal of render time |
 | `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
-| `brief_model` | `"gpt-5-mini"` | the OpenAI model that writes the brief |
+| `brief_model` | `"gpt-6.2-sol"` | the OpenAI model that writes the brief |
 | `styles` | 15 flat 2D styles | the pool it rotates through |
 
 Why only 15 of the library's 99 styles: the pool leaves out WebGL scenes, point clouds and the

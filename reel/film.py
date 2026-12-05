@@ -52,7 +52,7 @@ DEFAULTS = {
     "height": 1280,
     "narration": False,
     "privacy": "unlisted",
-    "brief_model": "gpt-5-mini",
+    "brief_model": "gpt-6.2-sol",
     "styles": [slug for slug, _ in CURATED],
 }
 
@@ -177,16 +177,21 @@ def ask_openai(prompt, model):
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise SystemExit("OPENAI_API_KEY is not set. Add it to .env (local) or repository secrets.")
-    reply = requests.post(
-        "https://api.openai.com/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}"},
-        json={"model": model, "messages": [{"role": "user", "content": prompt}],
-              "response_format": {"type": "json_object"}},
-        timeout=240)
+    url = "https://api.openai.com/v1/chat/completions"
+    head = {"Authorization": f"Bearer {key}"}
+    # No temperature or top_p: the GPT-6.2 models reject them on Chat Completions.
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"}}
+    reply = requests.post(url, headers=head, json=body, timeout=240)
+    if reply.status_code == 400 and "response_format" in reply.text:
+        body.pop("response_format")  # a model that wants its JSON asked for in words instead
+        reply = requests.post(url, headers=head, json=body, timeout=240)
     if not reply.ok:
         raise SystemExit(f"OpenAI {reply.status_code}: {reply.text[:500]}\n"
                          f"If the model name is wrong, change film.brief_model in config.json.")
-    text = reply.json()["choices"][0]["message"]["content"]
+    text = reply.json()["choices"][0]["message"]["content"].strip()
+    if text.startswith("```"):  # strip a markdown fence if one slipped through
+        text = re.sub(r"^```[a-zA-Z]*\n?|\n?```$", "", text).strip()
     try:
         return json.loads(text)
     except json.JSONDecodeError as e:
