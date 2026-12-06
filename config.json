@@ -16,7 +16,7 @@
     "seconds": 30,
     "width": 720,
     "height": 1280,
-    "narration": false,
+    "narration": true,
     "privacy": "unlisted",
     "brief_model": "gpt-6.2-sol"
   }
