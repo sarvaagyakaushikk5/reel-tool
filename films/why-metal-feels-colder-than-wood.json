@@ -1,0 +1,31 @@
+{
+ "id": "why-metal-feels-colder-than-wood",
+ "title": "Why Metal Feels Colder Than Wood at the Same Temperature",
+ "caption": "Aluminum and wood can both be at room temperature, yet the aluminum feels colder. It draws heat away from your fingertips faster.",
+ "hashtags": [
+  "Physics",
+  "HeatTransfer",
+  "ThermalConductivity",
+  "MotionGraphics",
+  "YouTubeShorts"
+ ],
+ "sources": [
+  "https://openstax.org/books/college-physics-2e/pages/14-5-conduction",
+  "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+ ],
+ "brief": "Open on two flat, illustrated fingertips touching an aluminum tile and a dry wood tile side by side. Build this approximately 30-second film frame by frame in code at 720x1280, vertical for YouTube Shorts, in Swiss Motion Graphics: a strict two-column grid, bold sans-serif type, and orange reserved for heat flow. From 0\u20137 seconds, label both tiles \u201c22\u00b0C\u201d and ask \u201cWhy does aluminum feel colder?\u201d From 7\u201321 seconds, show orange dashes moving from the warmer fingertips into both tiles, with more dashes crossing into aluminum per beat; label the comparison \u201cHeat leaves your skin faster here\u201d on the aluminum side. From 21\u201330 seconds, keep both 22\u00b0C labels visible and hold the payoff: \u201cSame temperature. Faster heat loss feels colder.\u201d Use an original instrumental pulse and on-screen type only, with no narration or sound effects. Draw every element from scratch; no brands, famous characters, or real people.",
+ "topic": "Why metal feels colder than wood in the same room",
+ "style": "swiss-motion",
+ "style_name": "Swiss Motion Graphics",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": false,
+ "status": "posted",
+ "briefed_at": "2026-12-06T09:12:44.251504+00:00",
+ "posted_at": "2026-12-06T09:15:16.863931+00:00",
+ "video_id": "gsHpr2OfmDc",
+ "privacy_applied": "unlisted",
+ "video_file": "why-metal-feels-colder-than-wood/why-metal-feels-colder-than-wood.mp4",
+ "size_bytes": 1472426
+}

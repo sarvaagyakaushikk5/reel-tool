@@ -1,0 +1,3 @@
+Archivo (variable), Omnibus-Type, SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/archivo
+Music: original, synthesized with numpy in mix.py (no samples, no third-party audio).
+Render/mux tools: Lemo-Opuscar library (core/), used as tools; no library demo assets in the film.
