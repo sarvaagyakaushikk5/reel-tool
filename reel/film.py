@@ -10,7 +10,7 @@ Two commands, both run by .github/workflows/film.yml:
 Nothing here touches the illustrated-reel pipeline. Films keep their own state in films/
 so that `reel.py status`, scripts/ and post.yml carry on exactly as before.
 """
-import datetime as dt, json, os, re, shutil
+import datetime as dt, json, os, re, shutil, subprocess
 from pathlib import Path
 
 import requests
@@ -87,6 +87,7 @@ DEFAULTS = {
     "narration": False,
     "privacy": "unlisted",
     "brief_model": "gpt-6.2-sol",
+    "require_audio": True,
     "styles": list(STYLES),
 }
 
@@ -317,16 +318,51 @@ def brief(force=False):
     emit(True, prompt)
 
 
-def find_video(folder):
-    """The finished film is the biggest mp4 in the project folder."""
+def probe(path):
+    """(has_audio, has_video, seconds) from ffprobe. (None, None, None) if it cannot be read."""
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration",
+             "-of", "json", str(path)], capture_output=True, text=True, timeout=120)
+        data = json.loads(out.stdout or "{}")
+        kinds = {st.get("codec_type") for st in data.get("streams", [])}
+        seconds = float(data.get("format", {}).get("duration") or 0)
+        return "audio" in kinds, "video" in kinds, seconds
+    except Exception:
+        return None, None, None
+
+
+def find_video(folder, require_audio=True):
+    """The finished film, not an intermediate.
+
+    Size alone picked a silent video-only render once, so look at the streams: a real
+    film has both, and the finished one is the longest. Returns (path, had_audio).
+    """
     if not folder.is_dir():
-        return None
-    clips = [p for p in folder.resolve().rglob("*.mp4") if p.is_file() and p.stat().st_size > 0]
+        return None, False
+    clips = [c for c in folder.resolve().rglob("*.mp4") if c.is_file() and c.stat().st_size > 0]
     if not clips:
-        return None
-    for clip in sorted(clips, key=lambda p: p.stat().st_size, reverse=True):
-        print(f"  found {rel(clip)} ({clip.stat().st_size / 1e6:.1f} MB)")
-    return max(clips, key=lambda p: p.stat().st_size)
+        return None, False
+
+    rows = []
+    for clip in clips:
+        audio, video, seconds = probe(clip)
+        rows.append((clip, audio, video, seconds))
+    for clip, audio, video, seconds in sorted(rows, key=lambda r: -(r[3] or 0)):
+        mark = "?" if audio is None else ("audio+video" if audio and video
+                                          else "VIDEO ONLY" if video else "no video")
+        print(f"  {rel(clip)}  {clip.stat().st_size / 1e6:.1f} MB  "
+              f"{seconds or 0:.1f}s  {mark}")
+
+    playable = [r for r in rows if r[2] is not False]          # has a video stream
+    with_audio = [r for r in playable if r[1]]
+    if require_audio and not with_audio:
+        return None, False
+    pool = with_audio or playable or rows
+    # Longest wins: per-scene clips are short, and a silent twin is usually the same
+    # length, so audio is what separates them and length is what separates the clips.
+    best = max(pool, key=lambda r: ((r[3] or 0), r[0].stat().st_size))
+    return best[0], bool(best[1])
 
 
 def film_post(dry_run=False):
@@ -338,10 +374,18 @@ def film_post(dry_run=False):
 
     folder = ROOT / data["id"]
     print(f"looking for the film in {rel(folder)}/")
-    video = find_video(folder)
+    require_audio = film.get("require_audio", True)
+    video, has_audio = find_video(folder, require_audio)
     if not video:
+        if require_audio and any(folder.rglob("*.mp4")):
+            raise SystemExit(
+                f"every mp4 under {data['id']}/ is silent. Publishing a short with no sound is "
+                f"worse than publishing nothing, so this stopped before uploading. The library "
+                f"installs its voice and music packages separately; check the job log for that "
+                f"step. Set film.require_audio to false to post anyway.")
         raise SystemExit(f"no mp4 under {data['id']}/. Claude's run did not finish a film; "
                          f"read the job log for where it stopped. Nothing was posted.")
+    print(f"chose {rel(video)}" + ("" if has_audio else "  (WARNING: no audio stream)"))
 
     from .publish import access_token, metadata, upload
     body = metadata(data, dict(config, privacy=film["privacy"]))

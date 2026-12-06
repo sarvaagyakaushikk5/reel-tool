@@ -120,8 +120,11 @@ How a run goes:
   instead, so the library is never handed a folder it does not have. Writes `films/pending.json`
   and `out/film_prompt.txt`.
 - `claude-code-action` installs the plugin and runs `/lemo-opuscar:lemo-opuscar` with that brief.
-- `python reel.py film-post` finds the largest mp4 in the project folder and uploads it as
-  **unlisted**, so you review it and make it public yourself.
+- `python reel.py film-post` finds the finished film and uploads it as **unlisted**, so you
+  review it and make it public yourself. It picks by stream, not by size: a project folder holds
+  per-scene clips and sometimes a silent video-only render alongside the real film, and the
+  biggest file is not the finished one. It takes the longest mp4 that has both an audio and a
+  video stream, and stops rather than publishing a silent short.
 
 `config.json` -> `film`:
 
@@ -134,6 +137,7 @@ How a run goes:
 | `narration` | `false` | `true` adds a narrator, and a good deal of render time |
 | `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
 | `brief_model` | `"gpt-6.2-sol"` | the OpenAI model that writes the brief |
+| `require_audio` | `true` | refuse to upload a film with no audio stream |
 | `styles` | 14 explainer styles | the pool OpenAI chooses from |
 
 Why 14 of the library's 99 styles: the rest either need something this pipeline cannot supply or
