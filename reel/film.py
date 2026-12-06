@@ -245,10 +245,24 @@ def ask_openai(prompt, model):
         raise SystemExit(f"OpenAI did not return JSON: {e}\n{text[:500]}")
 
 
+def sound_note(film):
+    """What to ask for on the soundtrack.
+
+    Asking only for "a narrator" once produced narration over digital silence, with a
+    4-second dead tail. Music is named explicitly in both cases, and so is the
+    requirement that it run to the last frame.
+    """
+    if film["narration"]:
+        return ("a narrator reading the script, carried over the style's own music; the music "
+                "holds the gaps between spoken lines and plays through to the final frame, so "
+                "no part of the film is silent")
+    return ("music and on-screen type only, no narration; the music plays through to the final "
+            "frame, so no part of the film is silent")
+
+
 def claude_prompt(data, film):
     """One line, because the workflow passes it through a step output."""
-    sound = ("a narrator reading the script" if film["narration"]
-             else "music and on-screen type only, no narration")
+    sound = sound_note(film)
     text = (
         f"/lemo-opuscar:lemo-opuscar Make this film in the {data['style_name']} style "
         f"(the library's '{data['style']}' folder). {data['brief']} "
@@ -289,8 +303,7 @@ def brief(force=False):
     data = ask_openai(BRIEF_PROMPT.format(
         topic=topic, seconds=film["seconds"],
         width=film["width"], height=film["height"],
-        sound=("a narrator reading the script" if film["narration"]
-               else "music and on-screen type only, no narration"),
+        sound=sound_note(film),
         catalogue=catalogue(),
         recent=", ".join(f"{NAMES[x]} ({x})" for x in recent) or "  nothing yet",
     ), film["brief_model"])
