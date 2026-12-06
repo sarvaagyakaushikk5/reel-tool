@@ -1,0 +1,137 @@
+{
+ "id": "why-cats-land-on-their-feet",
+ "status": "draft",
+ "topic": "Why cats can usually land on their feet",
+ "title": "Why Cats Land On Their Feet",
+ "caption": "Inner ear, spine and tail argue mid-fall about who saves the cat. Cats have a built-in righting reflex, but it is not foolproof, so keep windows screened.",
+ "hashtags": [
+  "cats",
+  "science",
+  "catfacts",
+  "animalbehavior",
+  "cartoon"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cat_righting_reflex",
+  "https://en.wikipedia.org/wiki/High-rise_syndrome"
+ ],
+ "cast": {
+  "Ear": {
+   "voice": "af_bella",
+   "speed": 1.08,
+   "style": "fast, alarmed, then smug"
+  },
+  "Tail": {
+   "voice": "am_puck",
+   "speed": 1.05,
+   "style": "cocky show-off"
+  },
+  "Spine": {
+   "voice": "bm_george",
+   "speed": 1.0,
+   "style": "calm, dry, bossy"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Cartoon illustration of a bright living room with a wooden floor far below and a tall shelf at the edge. A large orange tabby cat is falling through the air, upside down, shown from the side with its legs pointing up and its head turned away so no facial features are visible. Left: a big pink inner ear on the cat's head, with a swirly curled canal shape drawn on it, part of the cat's head. Center: the cat's long bendy spine, drawn as a glowing row of cream vertebrae along its back, part of the body. Right: a fluffy striped tail sticking out behind the cat, attached to its rear. The three parts are large, side by side and do not overlap.",
+    "negative": "faces, eyes, mouths"
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "The same room and the same cat, but now the cat is right side up and standing on the wooden floor on all four paws, knees slightly bent after landing. The pink ear is upright on the head, the glowing spine is gently arched, and the striped tail is raised high. The shelf is higher up in the background."
+   },
+   "thing": {
+    "type": "prop",
+    "prompt": "A small cartoon dust puff cloud, white and grey, with little star shapes around it"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "Ear": {
+      "look": "big pink swirly ear on the left of the cat's head"
+     },
+     "Spine": {
+      "look": "glowing cream row of vertebrae along the middle of the cat's back"
+     },
+     "Tail": {
+      "look": "fluffy striped orange tail on the right"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "Ear",
+   "text": "Upside down again! My balance sensors say the floor is above us!",
+   "mood": "shocked",
+   "delivery": "panicked, rapid, breathless"
+  },
+  {
+   "scene": "main",
+   "who": "Tail",
+   "text": "Relax. I'm the steering. Bow to me.",
+   "mood": "happy",
+   "delivery": "smug and boastful"
+  },
+  {
+   "scene": "main",
+   "who": "Ear",
+   "text": "Please. Cats without tails still flip. You're decoration.",
+   "mood": "grumpy",
+   "delivery": "flat, eye-rolling sarcasm"
+  },
+  {
+   "scene": "main",
+   "who": "Spine",
+   "text": "Quiet, both of you. I'm bending in the middle. Front half twists first, back half follows.",
+   "mood": "neutral",
+   "delivery": "calm, bossy, focused"
+  },
+  {
+   "scene": "main",
+   "who": "Ear",
+   "text": "Head turns first, because I know which way is down.",
+   "mood": "curious",
+   "delivery": "proud, explaining quickly"
+  },
+  {
+   "scene": "main",
+   "who": "Spine",
+   "text": "Legs tucked, legs out... and thud. Paws down.",
+   "say": "Legs tucked, legs out... <short pause> and thud. Paws down.",
+   "mood": "happy",
+   "delivery": "building tension, then relieved",
+   "picture": "main_changed",
+   "show": [
+    {
+     "image": "thing",
+     "x": 0.5,
+     "y": 0.82,
+     "h": 0.14
+    }
+   ]
+  },
+  {
+   "scene": "main",
+   "who": "Ear",
+   "text": "Kittens perfect this by about seven weeks.",
+   "mood": "happy",
+   "delivery": "cheerful, showing off a fact"
+  },
+  {
+   "scene": "main",
+   "who": "Spine",
+   "text": "Usually isn't always. Falls can still hurt, so screen those windows.",
+   "mood": "neutral",
+   "delivery": "serious, gentle warning"
+  }
+ ]
+}

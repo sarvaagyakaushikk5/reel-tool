@@ -1,0 +1,140 @@
+{
+ "id": "banana-radioactive",
+ "status": "draft",
+ "topic": "Why bananas are slightly radioactive",
+ "title": "Bananas Are Slightly Radioactive",
+ "caption": "Yes, bananas are slightly radioactive. They contain potassium-40, a natural isotope found in all potassium. One banana adds about 0.1 microsieverts of dose, a tiny fraction of the natural background you get every day. It's not dangerous.",
+ "hashtags": [
+  "bananas",
+  "science",
+  "radiation",
+  "didyouknow",
+  "cartoon"
+ ],
+ "sources": [
+  "https://www.nrc.gov/about-nrc/radiation/around-us/doses-daily-lives.html",
+  "https://www.epa.gov/radiation/radionuclide-basics-potassium-40",
+  "https://www.epa.gov/radiation/radiation-sources-and-doses"
+ ],
+ "cast": {
+  "Counter": {
+   "voice": "bm_george",
+   "speed": 1.05,
+   "style": "grumpy, jumpy gadget with a dry wit"
+  },
+  "Banana": {
+   "voice": "af_bella",
+   "speed": 1.05,
+   "style": "smug, relaxed, nerdy-cool"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Illustrated cartoon kitchen counter in warm morning light, tiled wall behind, wooden countertop in the foreground. On the left, a ripe yellow banana with brown-tipped ends stands upright, its stem hooked onto a small chrome fruit hook that screws into the wall shelf above. On the right, a chunky retro handheld radiation counter in orange-grey plastic with a round analog dial showing the needle resting at zero and a coiled cable, sitting on the countertop and fixed to it by its flat base. Both are large, side by side, and not overlapping. No faces anywhere.",
+    "type_note": "base scene"
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "The banana now has a faint soft green glowing outline around it with a few tiny sparkle dots drifting off. The needle on the counter's dial has swung up to a small reading in the low section of the scale, with little zigzag sound-wave lines coming from the counter's speaker. Everything else unchanged."
+   },
+   "thing": {
+    "type": "prop",
+    "prompt": "A round green badge with a bold white check mark, cartoon style, with a thin white outline, on a plain background"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "Counter": {
+      "look": "orange-grey chunky radiation counter with round dial, on the right"
+     },
+     "Banana": {
+      "look": "yellow banana hanging from a hook, on the left"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "Counter",
+   "text": "Banana, quit setting me off! I'm clicking nonstop!",
+   "mood": "grumpy",
+   "delivery": "irritated, rattled, fast",
+   "say": "Banana, quit setting me off! I'm clicking NONSTOP!"
+  },
+  {
+   "scene": "main",
+   "who": "Banana",
+   "text": "Not my fault. I contain potassium-forty. All bananas do.",
+   "mood": "neutral",
+   "delivery": "casual shrug, matter-of-fact"
+  },
+  {
+   "scene": "main",
+   "who": "Counter",
+   "text": "So you're radioactive?!",
+   "mood": "shocked",
+   "delivery": "loud gasping disbelief",
+   "say": "<gasp> So you're radioactive?!"
+  },
+  {
+   "scene": "main",
+   "who": "Banana",
+   "text": "Slightly. About fifteen atoms decay inside me every second.",
+   "mood": "happy",
+   "delivery": "smug, enjoying the drama",
+   "picture": "main_changed"
+  },
+  {
+   "scene": "main",
+   "who": "Counter",
+   "text": "Is that dangerous?",
+   "mood": "curious",
+   "delivery": "small, nervous voice"
+  },
+  {
+   "scene": "main",
+   "who": "Banana",
+   "text": "No. Eating me adds about a tenth of a microsievert.",
+   "mood": "neutral",
+   "delivery": "calm, reassuring"
+  },
+  {
+   "scene": "main",
+   "who": "Banana",
+   "text": "Natural background radiation gives you dozens of bananas' worth every day.",
+   "mood": "happy",
+   "delivery": "playful, driving the point home"
+  },
+  {
+   "scene": "main",
+   "who": "Banana",
+   "text": "You're already carrying potassium-forty too.",
+   "mood": "curious",
+   "delivery": "teasing, sly",
+   "say": "<short pause> You're already carrying potassium-forty too."
+  },
+  {
+   "scene": "main",
+   "who": "Counter",
+   "text": "Fine. Peel on, glowing friend.",
+   "mood": "happy",
+   "delivery": "grudging chuckle, relieved",
+   "say": "<chuckle> Fine. Peel on, glowing friend.",
+   "show": [
+    {
+     "image": "thing",
+     "x": 0.5,
+     "y": 0.3,
+     "h": 0.16
+    }
+   ]
+  }
+ ]
+}

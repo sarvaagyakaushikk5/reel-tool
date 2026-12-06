@@ -1,0 +1,158 @@
+{
+ "id": "why-ice-floats-on-water",
+ "status": "draft",
+ "topic": "Why ice floats on water",
+ "title": "Why Does Ice Float?",
+ "caption": "Ice floats because freezing locks water molecules into an open hexagon pattern. That makes ice about 9% bigger in volume and less dense than liquid water. It also means ponds freeze from the top down, and the ice lid helps keep the water underneath liquid.",
+ "hashtags": [
+  "science",
+  "ice",
+  "water",
+  "chemistry",
+  "cartoon",
+  "learnontiktok"
+ ],
+ "sources": [
+  "https://www.usgs.gov/water-science-school/science/water-density",
+  "https://www.britannica.com/science/ice"
+ ],
+ "cast": {
+  "Water": {
+   "voice": "bf_emma",
+   "speed": 1.05,
+   "style": "indignant, quick, bossy"
+  },
+  "Ice": {
+   "voice": "am_puck",
+   "speed": 1.05,
+   "style": "smug, cool, laid-back"
+  },
+  "Fish": {
+   "voice": "bm_george",
+   "speed": 1.0,
+   "style": "cozy, cheerful, relaxed"
+  }
+ },
+ "art": {
+  "images": {
+   "main": {
+    "type": "scene",
+    "prompt": "Side view of a big clear drinking glass on a wooden table, filling the frame, cartoon illustration with soft colours. The glass is full of blue water with a gently wavy surface. On the left, a pale blue translucent ice cube floats with its top corner above the waterline, most of it under the surface, attached to the water surface. On the right, the blue water body itself is a large rounded character with soft swirling ripples. Plain pastel kitchen background. No faces."
+   },
+   "main_changed": {
+    "type": "scene",
+    "from": "main",
+    "prompt": "Same glass. The ice cube is now drawn as a cutaway showing a neat open lattice of hexagon rings with empty gaps inside it. The water on the right shows small dots packed tightly together. Everything else is unchanged."
+   },
+   "pond": {
+    "type": "scene",
+    "prompt": "Cross-section of a winter pond, cartoon illustration with soft colours. Across the top, a thick pale blue slab of ice forms a lid, with a snowy bank above it. The ice slab is on the left half of the top, part of the frozen surface. Below is deep blue liquid water with a muddy bottom. On the right, a round orange fish sits near the bottom among green pond weeds, attached to the weeds. No faces."
+   },
+   "hex": {
+    "type": "prop",
+    "prompt": "A simple cartoon diagram of an open hexagon ring made of six small blue dots joined by short lines, glowing softly, on a transparent background"
+   }
+  },
+  "scenes": {
+   "main": {
+    "picture": "main",
+    "actors": {
+     "Ice": {
+      "look": "pale blue ice cube floating on the left"
+     },
+     "Water": {
+      "look": "big blue water body on the right"
+     }
+    }
+   },
+   "pond": {
+    "picture": "pond",
+    "actors": {
+     "Ice": {
+      "look": "thick pale blue ice slab at the top left"
+     },
+     "Fish": {
+      "look": "round orange fish at the bottom right"
+     }
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "scene": "main",
+   "who": "Water",
+   "text": "Hey! Why are you floating? Solid things sink!",
+   "mood": "shocked",
+   "delivery": "outraged, mid-argument",
+   "say": "Hey! Why are you FLOATING? Solid things sink!"
+  },
+  {
+   "scene": "main",
+   "who": "Ice",
+   "text": "Not me. Freezing makes me take up about nine percent more space.",
+   "mood": "happy",
+   "delivery": "smug and casual"
+  },
+  {
+   "scene": "main",
+   "who": "Water",
+   "text": "Same molecules, though. How?",
+   "mood": "curious",
+   "delivery": "suspicious, squinting tone"
+  },
+  {
+   "scene": "main",
+   "who": "Ice",
+   "text": "They lock into open hexagon rings, with gaps between.",
+   "mood": "neutral",
+   "delivery": "proud, explaining",
+   "picture": "main_changed",
+   "show": [
+    {
+     "image": "hex",
+     "x": 0.5,
+     "y": 0.2,
+     "h": 0.18
+    }
+   ]
+  },
+  {
+   "scene": "main",
+   "who": "Water",
+   "text": "Meanwhile I'm crowded and sliding. Denser. Ugh.",
+   "mood": "grumpy",
+   "delivery": "sulky, defeated",
+   "say": "Meanwhile I'm crowded and sliding. <sigh> Denser. Ugh."
+  },
+  {
+   "scene": "main",
+   "who": "Ice",
+   "text": "So I float, with about nine-tenths of me under you.",
+   "mood": "happy",
+   "delivery": "cheeky, teasing"
+  },
+  {
+   "scene": "pond",
+   "who": "Fish",
+   "text": "I'm glad. Ice stays on top of the pond, like a lid.",
+   "mood": "happy",
+   "delivery": "warm and relieved"
+  },
+  {
+   "scene": "pond",
+   "who": "Ice",
+   "text": "A lid that slows the cold from reaching you.",
+   "mood": "neutral",
+   "delivery": "cool, matter-of-fact"
+  },
+  {
+   "scene": "pond",
+   "who": "Fish",
+   "text": "So down here stays liquid, often near four degrees.",
+   "mood": "happy",
+   "delivery": "cozy, content",
+   "say": "So down here stays liquid, <short pause> often near four degrees."
+  }
+ ]
+}
