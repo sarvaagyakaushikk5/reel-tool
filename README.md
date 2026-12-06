@@ -113,9 +113,12 @@ One-time setup:
 
 How a run goes:
 
-- `python reel.py film-brief` decides whether today is a film day (`film.every_days`), takes the
-  next unused line of `topics.txt`, picks the least recently used style, and asks OpenAI for the
-  brief plus the YouTube metadata. It writes `films/pending.json` and `out/film_prompt.txt`.
+- `python reel.py film-brief` decides whether today is a film day (`film.every_days`) and takes
+  the next unused line of `topics.txt`. It sends OpenAI the topic, the style catalogue and the
+  styles used recently, and OpenAI picks the style and writes the brief and YouTube metadata.
+  A style it returns that is not in the pool is rejected and the least recently used one is taken
+  instead, so the library is never handed a folder it does not have. Writes `films/pending.json`
+  and `out/film_prompt.txt`.
 - `claude-code-action` installs the plugin and runs `/lemo-opuscar:lemo-opuscar` with that brief.
 - `python reel.py film-post` finds the largest mp4 in the project folder and uploads it as
   **unlisted**, so you review it and make it public yourself.
@@ -131,11 +134,15 @@ How a run goes:
 | `narration` | `false` | `true` adds a narrator, and a good deal of render time |
 | `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
 | `brief_model` | `"gpt-6.2-sol"` | the OpenAI model that writes the brief |
-| `styles` | 15 flat 2D styles | the pool it rotates through |
+| `styles` | 14 explainer styles | the pool OpenAI chooses from |
 
-Why only 15 of the library's 99 styles: the pool leaves out WebGL scenes, point clouds and the
-three styles needing an image generator, which is what keeps a render near 30 minutes rather
-than 60+. Add more by listing their folder names in `film.styles`.
+Why 14 of the library's 99 styles: the rest either need something this pipeline cannot supply or
+are not explainers. Out go the three that need an image generator, the WebGL and point-cloud
+styles that push a render past an hour, `caption-news` (needs real footage, and is 16:9),
+`dataviz` and `pen-plotter` (need a real traceable dataset, so the failure mode is invented
+numbers), and `transit-map` and `silhouette-rhythm` (a network-map style and a music-video
+style). Each entry in `STYLES` in `reel/film.py` carries a line on what that style is for, and
+that is what OpenAI chooses from. Add one by putting its folder name and a description there.
 
 Costs and limits, roughly: 30-60 minutes of Actions time per film (free and unlimited on a public
 repo; 2,000 minutes/month free on a private one), plus a long agentic run against your Claude

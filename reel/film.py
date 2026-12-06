@@ -22,27 +22,61 @@ FILMS = ROOT / "films"
 PENDING = FILMS / "pending.json"
 PROMPT_FILE = ROOT / "out" / "film_prompt.txt"
 
-# Styles that render from flat 2D canvas work: no WebGL scenes, no point clouds, no physics,
-# and none of the three styles that need an image generator we do not have. Staying inside
-# this list is what keeps a render near 30 minutes instead of 60+.
-CURATED = [
-    ("swiss-motion", "Swiss Motion Graphics"),
-    ("bauhaus-shapes", "Bauhaus Shapes"),
-    ("pictogram-motion", "Pictogram Motion"),
-    ("whiteboard", "Whiteboard Explainer"),
-    ("chalkboard", "Chalkboard"),
-    ("sketchnote", "Sketchnote"),
-    ("stick-explainer", "Stick-figure Explainer"),
-    ("marker-paper", "Marker on Paper"),
-    ("one-line", "One-line Drawing"),
-    ("blueprint", "Blueprint"),
-    ("iso-infographic", "Isometric Infographic"),
-    ("dataviz", "Data Storytelling"),
-    ("transit-map", "Transit Map"),
-    ("caption-news", "Caption News"),
-    ("silhouette-rhythm", "Silhouette Rhythm"),
-]
-NAMES = dict(CURATED)
+# What GPT chooses from. Only styles that suit a short science explainer drawn purely in
+# code: no footage, no photographs, no dataset, no image generator. Four earlier picks were
+# dropped after reading their style prompts - caption-news needs real footage and is 16:9,
+# dataviz and pen-plotter need a real traceable dataset, transit-map and silhouette-rhythm
+# are a network-map and a music-video style, not explainers.
+STYLES = {
+    "whiteboard": ("Whiteboard Explainer",
+        "a hand drawing on a whiteboard, built up stroke by stroke; for an idea that needs "
+        "a few linked steps rather than one image"),
+    "chalkboard": ("Chalkboard",
+        "chalk written and wiped on a blackboard; strongest for myth-busting, where a common "
+        "belief is written up and then corrected"),
+    "marker-paper": ("Marker on Paper",
+        "a felt-tip marker working a problem out on white paper; for a result you reason your "
+        "way to, with a number or comparison at the end"),
+    "sketchnote": ("Sketchnote",
+        "hand-lettered visual notes that fill a page, arrows linking parts; for an idea that "
+        "resolves into one summarising picture"),
+    "stick-explainer": ("Stick-figure Explainer",
+        "stick figures acting the idea out; for anything involving people, scale comparisons "
+        "or a chain of cause and effect"),
+    "flat-space-explainer": ("Scale Zoom Explainer",
+        "a continuous zoom between wildly different scales; for a topic that only makes sense "
+        "when you move between the very large and the very small"),
+    "hardcore-info": ("Line-Art Cutaway",
+        "a clean line-art cutaway opening an object up; for 'what is going on inside this "
+        "thing' when the thing has a physical interior"),
+    "precise-mechanism": ("Color-Coded Mechanism",
+        "a mechanism drawn with each system dyed its own colour; for how a machine or a "
+        "multi-part physical system works"),
+    "assembly-line-diagram": ("Assembly-Line Diagram",
+        "a process drawn as a factory line, station by station; for a sequence with distinct "
+        "stages, including biological ones"),
+    "iso-infographic": ("Isometric Infographic",
+        "one isometric world a subject travels across; for a journey or a path from one place "
+        "or state to another"),
+    "bauhaus-shapes": ("Bauhaus Shapes",
+        "pure circles, triangles and squares in primary colours; for an abstract principle or "
+        "mechanism with no literal picture"),
+    "blueprint": ("Blueprint",
+        "white engineering lines on blue, drawing and exploding a design; for engineered "
+        "things, structures and hardware"),
+    "pictogram-motion": ("Pictogram Motion",
+        "sign-style pictograms of objects and vehicles; for public-life subjects told through "
+        "simple recognisable symbols"),
+    "swiss-motion": ("Swiss Motion Graphics",
+        "a flat grid with bold type on the beat, one accent colour; type-led, so best when the "
+        "payoff is a short counterintuitive statement rather than a process"),
+}
+NAMES = {slug: name for slug, (name, _) in STYLES.items()}
+
+
+def catalogue():
+    return "\n".join(f"  {slug} - {name}: {hint}" for slug, (name, hint) in STYLES.items())
+
 
 DEFAULTS = {
     "enabled": False,
@@ -53,20 +87,30 @@ DEFAULTS = {
     "narration": False,
     "privacy": "unlisted",
     "brief_model": "gpt-6.2-sol",
-    "styles": [slug for slug, _ in CURATED],
+    "styles": list(STYLES),
 }
 
 BRIEF_PROMPT = """You are briefing an agent that makes a short film entirely in code, frame by frame.
 
 Topic: {topic}
-Style (use exactly this name): {style}
 Length: about {seconds} seconds
 Frame: {width}x{height}, vertical, for YouTube Shorts
 Sound: {sound}
 
-Write a one-paragraph brief the agent can act on without asking a single question. It must name
-the style exactly as given, state the length and the frame size, open on one concrete image, and
-land a payoff by the end. Keep it to what fits in {seconds} seconds: one idea, not three.
+First pick the style that suits this topic best, from this list and no other:
+
+{catalogue}
+
+Used recently, so prefer a different one unless another is clearly worse for this topic:
+{recent}
+
+Everything is drawn in code. There is no footage, no photographs, no dataset and no image
+generator, so do not pick a style whose strength this topic cannot use, and never pick one
+because it sounds impressive.
+
+Then write a one-paragraph brief the agent can act on without asking a single question. It must
+name the style exactly as given, state the length and the frame size, open on one concrete image,
+and land a payoff by the end. Keep it to what fits in {seconds} seconds: one idea, not three.
 
 Every factual claim must be true and checkable in a reputable source (agency, university,
 encyclopedia, journal). If the topic's premise is false or disputed, say so in the film itself.
@@ -75,7 +119,9 @@ Original artwork only: no brands, no famous characters, no real people.
 Then write the YouTube metadata.
 
 Reply with only JSON, and keep "brief" on a single line:
-{{"id": "lowercase-hyphen-slug",
+{{"style": "one slug copied exactly from the list above",
+  "style_reason": "one short sentence on why that style suits this topic",
+  "id": "lowercase-hyphen-slug",
   "title": "under 100 characters, no clickbait",
   "caption": "two or three sentences",
   "hashtags": ["five", "tags", "without", "hash", "signs"],
@@ -203,7 +249,8 @@ def claude_prompt(data, film):
     sound = ("a narrator reading the script" if film["narration"]
              else "music and on-screen type only, no narration")
     text = (
-        f"/lemo-opuscar:lemo-opuscar {data['brief']} "
+        f"/lemo-opuscar:lemo-opuscar Make this film in the {data['style_name']} style "
+        f"(the library's '{data['style']}' folder). {data['brief']} "
         f"Sound: {sound}. "
         f"Render {film['width']}x{film['height']} vertical, about {film['seconds']} seconds. "
         f"Work completely unattended: ask no questions at any point. Where the library's workflow "
@@ -234,18 +281,30 @@ def brief(force=False):
         print("no unused topic left in topics.txt; add more lines and it will pick up again")
         return emit(False)
 
-    style = pick_style(done, [s for s in film["styles"] if s in NAMES] or DEFAULTS["styles"])
-    print(f"topic: {topic}\nstyle: {style} ({NAMES[style]})")
+    allowed = [x for x in film["styles"] if x in STYLES] or list(STYLES)
+    recent = [r["style"] for r in done[-3:] if r.get("style") in STYLES]
+    print(f"topic: {topic}")
 
     data = ask_openai(BRIEF_PROMPT.format(
-        topic=topic, style=NAMES[style], seconds=film["seconds"],
+        topic=topic, seconds=film["seconds"],
         width=film["width"], height=film["height"],
-        sound="a narrator" if film["narration"] else "music and on-screen type only, no narration",
+        sound=("a narrator reading the script" if film["narration"]
+               else "music and on-screen type only, no narration"),
+        catalogue=catalogue(),
+        recent=", ".join(f"{NAMES[x]} ({x})" for x in recent) or "  nothing yet",
     ), film["brief_model"])
 
     missing = [k for k in ("id", "title", "caption", "brief") if not data.get(k)]
     if missing:
         raise SystemExit(f"OpenAI left out {missing}. Nothing was started.")
+
+    # Never trust the model with the folder name the library has to find.
+    style = data.get("style", "")
+    if style not in allowed:
+        style = pick_style(done, allowed)
+        print(f"style: {data.get('style')!r} is not in the pool, falling back to {style}")
+    print(f"style: {style} ({NAMES[style]}) - {data.get('style_reason', 'no reason given')}")
+
     data["id"] = re.sub(r"[^a-z0-9-]+", "-", data["id"].lower()).strip("-")[:60] or "film"
     data.update(topic=topic, style=style, style_name=NAMES[style],
                 seconds=film["seconds"], width=film["width"], height=film["height"],
