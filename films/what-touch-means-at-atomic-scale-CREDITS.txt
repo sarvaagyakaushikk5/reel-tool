@@ -1,0 +1,4 @@
+Jost typeface (fonts/Jost.ttf) — Owen Earl / Indestructible Type, SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/jost
+Narration: Kokoro-82M TTS, voice af_heart (kokoro-onnx), Apache-2.0 — see core/tts/KOKORO-SOURCES.md in the Lemo-Opuscar library
+Voice check: faster-whisper (MIT)
+Picture: original vector drawing in code; no third-party images, music or sound samples.

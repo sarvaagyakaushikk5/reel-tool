@@ -1,0 +1,32 @@
+{
+ "style": "flat-space-explainer",
+ "style_reason": "A continuous zoom connects the familiar sight of a fingertip pressing a table to the atomic forces that push back.",
+ "id": "what-touch-means-at-atomic-scale",
+ "title": "Do Atoms Touch When You Press on a Table?",
+ "caption": "Your finger really does touch the table. Zoom in, and that contact is a push between atoms, not a collision between hard shells.",
+ "hashtags": [
+  "Physics",
+  "Atoms",
+  "Touch",
+  "ScienceExplained",
+  "YouTubeShorts"
+ ],
+ "sources": [
+  "https://www.feynmanlectures.caltech.edu/I_01.html",
+  "https://www.britannica.com/science/atom"
+ ],
+ "brief": "Make a 30-second, 720\u00d71280 vertical Scale Zoom Explainer. Open on an original vector drawing of a fingertip flattening slightly against a tabletop. From 0\u201310 seconds, zoom continuously into the contact point and resolve both surfaces into a schematic of tiny nuclei surrounded by soft, fading electron clouds, with no outlines or empty gap drawn between them. From 10\u201323 seconds, let the cloud edges overlap slightly as the finger presses, and grow one arrow pointing back into the finger. From 23\u201330 seconds, reverse the zoom to the fingertip and hold on the words \u201cThat push is touch.\u201d Use only narration for sound: \u201cPress your finger against a table. Are their atoms touching? Yes, if you mean they\u2019re in contact. But atoms don\u2019t have hard shells that bump like marbles. Their electron clouds have no sharp edges and can overlap. Push the atoms closer, and they push back harder. That push is what you feel as touch.\u201d",
+ "topic": "Why atoms never truly touch when you touch an object",
+ "style_name": "Scale Zoom Explainer",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-06T20:22:19.497254+00:00",
+ "posted_at": "2026-12-06T20:37:08.455510+00:00",
+ "video_id": "Y6dVQbX2iiU",
+ "privacy_applied": "unlisted",
+ "video_file": "what-touch-means-at-atomic-scale/out/video.mp4",
+ "size_bytes": 8643831
+}
