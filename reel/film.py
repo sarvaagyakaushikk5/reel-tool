@@ -354,6 +354,12 @@ def find_video(folder, require_audio=True):
         print(f"  {rel(clip)}  {clip.stat().st_size / 1e6:.1f} MB  "
               f"{seconds or 0:.1f}s  {mark}")
 
+    # No ffprobe at all (a local run on a machine without it) is not evidence of silence.
+    if not any(r[1] is not None for r in rows):
+        best = max(rows, key=lambda r: (r[0].stat().st_size, r[3] or 0))
+        print("  ffprobe unavailable, so audio could not be checked; took the largest mp4")
+        return best[0], None
+
     playable = [r for r in rows if r[2] is not False]          # has a video stream
     with_audio = [r for r in playable if r[1]]
     if require_audio and not with_audio:
@@ -385,7 +391,9 @@ def film_post(dry_run=False):
                 f"step. Set film.require_audio to false to post anyway.")
         raise SystemExit(f"no mp4 under {data['id']}/. Claude's run did not finish a film; "
                          f"read the job log for where it stopped. Nothing was posted.")
-    print(f"chose {rel(video)}" + ("" if has_audio else "  (WARNING: no audio stream)"))
+    note = {True: "", False: "  (WARNING: no audio stream)",
+            None: "  (audio unchecked: no ffprobe)"}[has_audio]
+    print(f"chose {rel(video)}{note}")
 
     from .publish import access_token, metadata, upload
     body = metadata(data, dict(config, privacy=film["privacy"]))
