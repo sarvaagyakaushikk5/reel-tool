@@ -12,7 +12,7 @@
   "image_quality": "medium",
   "film": {
     "enabled": false,
-    "every_days": 2,
+    "every_days": 1,
     "seconds": 30,
     "width": 720,
     "height": 1280,
