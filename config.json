@@ -20,7 +20,7 @@
     "privacy": "unlisted",
     "brief_model": "gpt-6.2-sol",
     "require_audio": true,
-    "platforms": ["youtube"],
+    "platforms": ["youtube", "instagram"],
     "share_to_feed": true,
     "poll_seconds": 600
   }
