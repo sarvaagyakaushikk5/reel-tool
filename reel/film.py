@@ -88,6 +88,9 @@ DEFAULTS = {
     "privacy": "unlisted",
     "brief_model": "gpt-6.2-sol",
     "require_audio": True,
+    "platforms": ["youtube"],
+    "share_to_feed": True,
+    "poll_seconds": 600,
     "styles": list(STYLES),
 }
 
@@ -408,29 +411,90 @@ def film_post(dry_run=False):
             None: "  (audio unchecked: no ffprobe)"}[has_audio]
     print(f"chose {rel(video)}{note}")
 
-    from .publish import access_token, metadata, upload
-    body = metadata(data, dict(config, privacy=film["privacy"]))
+    platforms = list(film.get("platforms") or ["youtube"])
+    posted = dict(data.get("posted") or {})
 
     if dry_run:
         print(f"DRY RUN, nothing posted: {rel(video)}")
-        print(body["snippet"]["title"] + "\n\n" + body["snippet"]["description"])
+        print(f"platforms: {', '.join(platforms)}")
+        if "youtube" in platforms:
+            from .publish import metadata
+            body = metadata(data, dict(config, privacy=film["privacy"]))
+            print("\n-- YouTube --\n" + body["snippet"]["title"] + "\n\n"
+                  + body["snippet"]["description"])
+        if "instagram" in platforms:
+            from .instagram import caption
+            print("\n-- Instagram --\n" + caption(data))
         return
 
-    token = access_token()  # fails here, before anything changes, if sign-in is broken
+    keep_credits(folder, data["id"])
     data["status"] = "posting"
-    PENDING.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-    video_id, privacy = upload(video, body, token)
+    save_pending(data)
 
+    failed = []
+    for name in platforms:
+        if name in posted:
+            print(f"{name}: already posted as {posted[name].get('id')}, skipping")
+            continue
+        print(f"{name}: posting")
+        try:
+            if name == "youtube":
+                posted[name] = post_youtube(video, data, config, film)
+            elif name == "instagram":
+                posted[name] = post_instagram(video, data, film)
+            else:
+                raise RuntimeError(f"unknown platform {name!r}; check film.platforms")
+        except Exception as error:               # one platform must not cost the others
+            failed.append(f"{name}: {error}")
+            print(f"{name}: FAILED - {error}")
+        data["posted"] = posted
+        save_pending(data)   # written after every platform, so a re-run skips what worked
+
+    if not posted:
+        raise SystemExit("nothing was posted anywhere:\n  " + "\n  ".join(failed))
+
+    data.update(status="posted" if not failed else "partly posted",
+                posted_at=now().isoformat(), video_file=str(rel(video)),
+                size_bytes=video.stat().st_size)
+    if "youtube" in posted:   # keep the old field names the earlier records use
+        data["video_id"] = posted["youtube"].get("id")
+        data["privacy_applied"] = posted["youtube"].get("privacy")
+    (FILMS / f"{data['id']}.json").write_text(json.dumps(data, indent=1) + "\n",
+                                              encoding="utf-8")
+    if failed:
+        save_pending(data)    # left in place so a re-run can finish the rest
+        raise SystemExit(f"posted to {', '.join(posted)} but could not post to:\n  "
+                         + "\n  ".join(failed))
+    PENDING.unlink(missing_ok=True)
+    print(f"posted {data['id']} to {', '.join(posted)}")
+
+
+def save_pending(data):
+    PENDING.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def keep_credits(folder, film_id):
+    """The library's CREDITS names third-party material, so it outlives the project folder."""
     credits = next(iter(folder.rglob("CREDITS*")), None)
     if credits and credits.is_file():
-        shutil.copyfile(credits, FILMS / f"{data['id']}-CREDITS.txt")
+        shutil.copyfile(credits, FILMS / f"{film_id}-CREDITS.txt")
         print(f"kept {credits.name} for attribution")
 
-    data.update(status="posted", posted_at=now().isoformat(), video_id=video_id,
-                privacy_applied=privacy, video_file=str(rel(video)),
-                size_bytes=video.stat().st_size)
-    (FILMS / f"{data['id']}.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-    PENDING.unlink(missing_ok=True)
-    print(f"posted {data['id']} ({privacy}) https://youtube.com/shorts/{video_id}")
+
+def post_youtube(video, data, config, film):
+    from .publish import access_token, metadata, upload
+    body = metadata(data, dict(config, privacy=film["privacy"]))
+    token = access_token()   # fails here, before anything changes, if sign-in is broken
+    video_id, privacy = upload(video, body, token)
     if privacy != film["privacy"]:
-        print(f"WARNING: asked for {film['privacy']} but YouTube set {privacy}.")
+        print(f"  WARNING: asked for {film['privacy']} but YouTube set {privacy}")
+    url = f"https://youtube.com/shorts/{video_id}"
+    print(f"  {url}")
+    return {"id": video_id, "privacy": privacy, "url": url}
+
+
+def post_instagram(video, data, film):
+    from . import instagram
+    media_id, permalink = instagram.post(video, data, film)
+    print(f"  {permalink or media_id}")
+    return {"id": media_id, "url": permalink}

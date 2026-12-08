@@ -95,13 +95,19 @@ jobs:
             --permission-mode bypassPermissions
             --max-turns 400
 
-      - name: Upload the film to YouTube
+      - name: Publish the film
         if: steps.brief.outputs.go == '1'
         run: python reel.py film-post
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          # Meta fetches the film from a public URL rather than taking an upload, so it
+          # goes onto a GitHub release for the length of the call and comes straight off
+          # again. gh needs this token to create and delete that release.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Kept even when a step fails, so a broken render is still inspectable.
       - name: Keep the film and the brief

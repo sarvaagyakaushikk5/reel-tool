@@ -138,6 +138,9 @@ How a run goes:
 | `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
 | `brief_model` | `"gpt-6.2-sol"` | the OpenAI model that writes the brief |
 | `require_audio` | `true` | refuse to upload a film with no audio stream |
+| `platforms` | `["youtube"]` | where to publish; add `"instagram"` once its secrets exist |
+| `share_to_feed` | `true` | Instagram: also show the Reel on the profile grid |
+| `poll_seconds` | `600` | Instagram: how long to wait for Meta to process the video |
 | `styles` | 14 explainer styles | the pool OpenAI chooses from |
 
 Why 14 of the library's 99 styles: the rest either need something this pipeline cannot supply or
@@ -151,6 +154,29 @@ that is what OpenAI chooses from. Add one by putting its folder name and a descr
 Costs and limits, roughly: 30-60 minutes of Actions time per film (free and unlimited on a public
 repo; 2,000 minutes/month free on a private one), plus a long agentic run against your Claude
 plan. On Pro, every other day with Sonnet is about the ceiling; daily will hit rate limits.
+
+### Instagram
+
+Off until `film.platforms` includes `"instagram"`. Two repository secrets:
+`INSTAGRAM_ACCESS_TOKEN` and `INSTAGRAM_USER_ID`, both from the Meta app's
+**API setup with Unified login** configuration. Use a **system-user token**: it never
+expires, so unlike a long-lived user token there is no refresh to build and nothing that
+quietly stops working after sixty days. Grant the configuration `instagram_basic` and
+`instagram_content_publish` only.
+
+Meta does not accept an upload. It fetches the file from a URL that must be reachable from
+the public internet when the call is made, so `film-post` puts the mp4 on a GitHub release,
+posts, and deletes the release in a `finally` block whether or not the post worked. That
+works because this repository is public; on a private one, release assets are not public
+either and this would need S3 or R2 instead.
+
+Publishing is three calls: create a container, poll `status_code` until `FINISHED`, then
+`media_publish`. Publishing before processing finishes fails, which is what the poll is for.
+
+Each platform is attempted on its own and the result is written to `films/pending.json`
+after every one, so a platform that fails never costs you the ones that worked: the record
+is saved as `partly posted`, `pending.json` stays, and re-running `film-post` skips what
+already succeeded rather than posting it twice.
 
 Licence: films you make with the library are yours, commercial use included. Third-party material
 inside them, such as sample-library music, keeps its own terms, so `film-post` copies any
