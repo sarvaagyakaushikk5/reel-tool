@@ -1,0 +1,5 @@
+Picture: original vector shapes drawn in code (Canvas 2D); no third-party images.
+Fonts (self-hosted, SIL OFL 1.1): Inter (https://github.com/google/fonts/tree/main/ofl/inter); IBM Plex Mono (https://github.com/google/fonts/tree/main/ofl/ibmplexmono).
+Voice: Kokoro-82M via kokoro-onnx, voice am_michael (Apache-2.0), generated speech.
+Voice check: faster-whisper (MIT), Whisper base.en model (MIT).
+Music and sound effects: original, synthesised with numpy in mix.py; no samples.

@@ -1,0 +1,43 @@
+{
+ "style": "precise-mechanism",
+ "style_reason": "Color coding shows how capsaicin and actual heat can activate the same sensor.",
+ "id": "why-spicy-food-feels-hot",
+ "title": "Why Spicy Food Feels Hot at Room Temperature",
+ "caption": "A room-temperature chili can still make your mouth feel like it\u2019s burning. Capsaicin activates TRPV1, a sensor on nerve endings that also responds to heat.",
+ "hashtags": [
+  "FoodScience",
+  "Capsaicin",
+  "SpicyFood",
+  "TRPV1",
+  "ScienceShorts"
+ ],
+ "sources": [
+  "https://pubmed.ncbi.nlm.nih.gov/9349813/",
+  "https://www.nobelprize.org/prizes/medicine/2021/press-release/"
+ ],
+ "brief": "Open on a red chili slice speared on a fork beside a thermometer labeled ROOM TEMP. In Color-Coded Mechanism, build a 30-second, 720x1280 vertical YouTube Short entirely from original vector shapes drawn in code. At 0\u20135s, keep the thermometer still as the narrator asks, \u201cHow can a room-temperature chili make your mouth feel like it\u2019s burning?\u201d At 5\u201313s, cut to a simple mouth diagram and trace a red capsaicin dot from the chili to a purple gate labeled TRPV1 on a nerve ending: \u201cThe chili contains capsaicin. It opens a sensor on nerve endings called TRPV1.\u201d At 13\u201322s, show red capsaicin and amber heat waves in two side-by-side panels opening identical purple gates, each sending the same blue pulse toward a brain icon: \u201cReal heat can open that same sensor. Either way, your nerves send a signal your brain can read as burning.\u201d At 22\u201327s, return to the unchanged thermometer beside the pulsing nerve as the narrator says, \u201cThe burn is real. The chili doesn\u2019t have to be hot.\u201d Hold that line on screen through 30s. Run a light, steady synth-and-click track beneath the narration from the first frame through the final frame, letting it carry every gap.",
+ "topic": "Why spicy food feels hot even though it isn't",
+ "style_name": "Color-Coded Mechanism",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-08T16:28:56.031674+00:00",
+ "posted": {
+  "youtube": {
+   "id": "SzRp6o9EEKE",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/SzRp6o9EEKE"
+  },
+  "instagram": {
+   "id": "18104768882530988",
+   "url": "https://www.instagram.com/reel/DgscsdtMevU/"
+  }
+ },
+ "posted_at": "2026-12-08T16:37:22.936814+00:00",
+ "video_file": "why-spicy-food-feels-hot/why-spicy-food-feels-hot.mp4",
+ "size_bytes": 2203735,
+ "video_id": "SzRp6o9EEKE",
+ "privacy_applied": "unlisted"
+}
