@@ -1,0 +1,5 @@
+Original artwork, drawn in code. Original synthesized music and foley (numpy).
+Fonts (SIL Open Font License 1.1, self-hosted in fonts/): Kalam Bold (Indian Type Foundry), Patrick Hand (Patrick Wagesreiter) — https://github.com/google/fonts
+Narration: Kokoro-82M TTS via kokoro-onnx (Apache-2.0), voice af_heart.
+Speech check: faster-whisper (MIT).
+Render tooling: Lemo-Opuscar core tools (MIT/see library LICENSE).
