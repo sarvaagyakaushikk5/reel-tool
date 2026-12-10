@@ -1,0 +1,43 @@
+{
+ "style": "whiteboard",
+ "style_reason": "Whiteboard Explainer builds the cause stroke by stroke: greater depth means more water overhead, and that water has weight.",
+ "id": "why-water-pressure-increases-with-depth",
+ "title": "Why Water Pressure Increases With Depth",
+ "caption": "The deeper you go in still water, the more water there is above you. The weight of that extra water is why the pressure is higher.",
+ "hashtags": [
+  "WaterPressure",
+  "Physics",
+  "Hydrostatics",
+  "ScienceExplained",
+  "Shorts"
+ ],
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/pressure.html",
+  "https://openstax.org/books/physics/pages/11-1-density-and-pressure"
+ ],
+ "brief": "Make a 30-second Whiteboard Explainer at 720x1280 (vertical), drawing every frame in code with an original illustrated hand. Open on a tall, open tank of still water with two dots on the same vertical line, one just below the surface and one near the bottom. At 0\u20136s, finish the rippled waterline and have the narrator ask, \u201cWhich dot feels more pressure?\u201d At 6\u201315s, hatch a narrow column from the surface to the upper dot as the narrator says, \u201cThe water above the top dot has weight.\u201d At 15\u201323s, extend that same column down to the lower dot in a darker blue as the narrator says, \u201cAt the lower dot, there\u2019s even more water overhead, so there\u2019s more weight pressing down.\u201d At 23\u201330s, circle the lower dot and write \u201cGreater depth \u2192 Higher pressure\u201d as the narrator lands the payoff: \u201cThat\u2019s why water pressure increases with depth.\u201d Hold the completed drawing through the final frame. Run a light, original plucked instrumental from the first frame to the last, low under the narration and audible in every gap.",
+ "topic": "Why water pressure increases with depth",
+ "style_name": "Whiteboard Explainer",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-10T21:36:01.848665+00:00",
+ "posted": {
+  "youtube": {
+   "id": "o38KL24SY3U",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/o38KL24SY3U"
+  },
+  "instagram": {
+   "id": "18131108195030396",
+   "url": "https://www.instagram.com/reel/DgyJZinR6ZT/"
+  }
+ },
+ "posted_at": "2026-12-10T21:44:08.132216+00:00",
+ "video_file": "why-water-pressure-increases-with-depth/why-water-pressure-increases-with-depth.mp4",
+ "size_bytes": 3012540,
+ "video_id": "o38KL24SY3U",
+ "privacy_applied": "unlisted"
+}

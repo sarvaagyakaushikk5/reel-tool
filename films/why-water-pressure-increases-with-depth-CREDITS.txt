@@ -1,0 +1,4 @@
+Voice: Kokoro-82M via kokoro-onnx (Apache-2.0), voice af_heart. See /home/runner/lemo-opuscar/core/tts/KOKORO-SOURCES.md
+Font: Architects Daughter by Kimberly Geswein (SIL OFL 1.1), https://github.com/google/fonts/tree/main/ofl/architectsdaughter
+Music: original, synthesised in mix.py (Karplus-Strong plucks, kalimba-style tines); no samples.
+Picture, hand and marker foley: original code (index.html, mix.py).
