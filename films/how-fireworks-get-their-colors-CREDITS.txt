@@ -1,0 +1,5 @@
+Third-party assets in this film
+- Jost (typeface) — Owen Earl / Indestructible Type, SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl/jost
+- Kokoro TTS (voice "af_heart", model Kokoro-82M via kokoro-onnx) — Apache-2.0, https://github.com/thewh1teagle/kokoro-onnx
+- faster-whisper (speech check only; not in the film) — MIT
+Everything else (graphics, synth bed, foley) is original code in this folder; no sample libraries used.

@@ -1,0 +1,43 @@
+{
+ "style": "flat-space-explainer",
+ "style_reason": "A continuous zoom connects the color of a whole firework to the tiny energy changes that produce it.",
+ "id": "how-fireworks-get-their-colors",
+ "title": "How Fireworks Get Their Colors",
+ "caption": "Why does one firework glow red while another glows yellow? Zoom into a single spark to see how different substances turn heat into different colors of light.",
+ "hashtags": [
+  "Fireworks",
+  "Chemistry",
+  "ScienceExplained",
+  "Light",
+  "Shorts"
+ ],
+ "sources": [
+  "https://www.britannica.com/technology/firework",
+  "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+ ],
+ "brief": "Make a 30-second, 720\u00d71280 vertical YouTube Short in Scale Zoom Explainer style, using only original code-drawn graphics. Open on one red firework blooming against a dark sky. From 0\u20135s, drift toward a single red spark as the narrator asks, \u201cWhat makes this spark red?\u201d From 5\u201319s, zoom continuously into the spark until it resolves into a simple energy-level diagram: a dot rises to an upper line, then drops and sends out a red ripple. Narrate, \u201cHeat gives atoms and molecules extra energy. When they drop to a lower energy level, they can release light. The size of that energy drop determines the light\u2019s color.\u201d From 19\u201330s, zoom back out to a red burst beside a yellow one, labeled \u201cStrontium compounds\u201d and \u201cSodium.\u201d Narrate, \u201cStrontium compounds can give you red. Sodium gives you yellow. Heat supplies the energy; the glowing material sets the color.\u201d Hold the paired bursts through the last frame. Run a soft, pulsing synth bed from the first frame to the last, ducking it under the narrator and letting it carry every gap.",
+ "topic": "How fireworks produce different colors",
+ "style_name": "Scale Zoom Explainer",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-11T21:26:10.728741+00:00",
+ "posted": {
+  "youtube": {
+   "id": "gEJDrNYo4hU",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/gEJDrNYo4hU"
+  },
+  "instagram": {
+   "id": "18108148301542079",
+   "url": "https://www.instagram.com/reel/Dg0ulvtBNeM/"
+  }
+ },
+ "posted_at": "2026-12-11T21:47:36.012399+00:00",
+ "video_file": "how-fireworks-get-their-colors/how-fireworks-get-their-colors.mp4",
+ "size_bytes": 5716263,
+ "video_id": "gEJDrNYo4hU",
+ "privacy_applied": "unlisted"
+}
