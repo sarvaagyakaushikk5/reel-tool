@@ -1,0 +1,43 @@
+{
+ "style": "precise-mechanism",
+ "style_reason": "A color-coded cross-section makes it easy to see how decreasing depth changes the tsunami\u2019s speed, crest spacing, and height.",
+ "id": "why-tsunamis-grow-taller-near-shore",
+ "title": "Why Tsunamis Can Grow Taller Near Shore",
+ "caption": "A tsunami can be low and widely spaced in deep water. As it enters shallower water, it slows down, its crests draw closer together, and the wave can grow taller.",
+ "hashtags": [
+  "Tsunami",
+  "OceanScience",
+  "WavePhysics",
+  "ScienceExplained",
+  "YouTubeShorts"
+ ],
+ "sources": [
+  "https://www.noaa.gov/jetstream/tsunamis/tsunami-propagation",
+  "https://oceanservice.noaa.gov/facts/tsunami.html"
+ ],
+ "brief": "Open on two low, widely spaced cyan crests above a deep slate seabed. Make a 30-second, 720\u00d71280 vertical Color-Coded Mechanism short using only original, code-drawn shapes. From 0\u20137s, reveal the seabed sloping up toward shore as the narrator says, \u201cIn deep water, a tsunami can be low and travel fast.\u201d From 7\u201317s, animate the crests shoreward and shorten an amber speed arrow as they enter the shallows: \u201cAs the water gets shallower, the wave slows down. Its crests get closer together.\u201d From 17\u201327s, raise the crests and use a vertical bracket to compare their height with a faint outline of the opening wave: \u201cThe wave\u2019s energy is now concentrated into a shorter stretch of water, so the wave can grow taller.\u201d Label the cross-section \u201cNot to scale\u201d and hold the payoff \u201cSlower can mean taller\u201d through 30s. Play an original, soft synth pulse from the first frame through the last, ducking it under the narrator and letting it carry every gap.",
+ "topic": "Why tsunami waves grow taller as they reach the shore",
+ "style_name": "Color-Coded Mechanism",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-12T21:25:08.922192+00:00",
+ "posted": {
+  "youtube": {
+   "id": "CYJi1oUsJQo",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/CYJi1oUsJQo"
+  },
+  "instagram": {
+   "id": "17921444079508170",
+   "url": "https://www.instagram.com/reel/Dg3Rq22JL6S/"
+  }
+ },
+ "posted_at": "2026-12-12T21:32:36.516527+00:00",
+ "video_file": "why-tsunamis-grow-taller-near-shore/why-tsunamis-grow-taller-near-shore.mp4",
+ "size_bytes": 2950043,
+ "video_id": "CYJi1oUsJQo",
+ "privacy_applied": "unlisted"
+}

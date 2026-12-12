@@ -1,0 +1,5 @@
+Why Tsunamis Grow Taller Near Shore — credits
+- Voice: Kokoro-82M via kokoro-onnx (Apache-2.0), voice "am_michael". See /home/runner/lemo-opuscar/core/tts/KOKORO-SOURCES.md
+- Fonts (self-hosted, SIL OFL 1.1): Inter (rsms / Google Fonts), IBM Plex Mono (IBM / Google Fonts)
+- Music and sound effects: original, synthesized in mix.py (numpy); no samples used.
+- Picture: original code-drawn shapes (Canvas 2D). Not to scale; illustrative physics (speed ~ sqrt(depth), crest spacing shrinks with speed).
