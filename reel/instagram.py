@@ -19,7 +19,8 @@ import requests
 
 GRAPH = "https://graph.facebook.com/v21.0"
 CAPTION_LIMIT = 2200
-TAG_LIMIT = 30
+# Instagram caps tags at five, ignores the rest, and treats a wall of generic ones as spam.
+TAG_LIMIT = 5
 
 
 def need(name):
@@ -62,8 +63,8 @@ def run(args, must_work=True):
     return done
 
 
-def host(video, tag):
-    """Put the film on a public GitHub release and return its direct URL."""
+def host(paths, tag):
+    """Put files on a public GitHub release and return {filename: direct URL}."""
     repo = os.environ.get("GITHUB_REPOSITORY")
     if not repo:
         raise SystemExit(
@@ -72,11 +73,12 @@ def host(video, tag):
             "GITHUB_REPOSITORY and GH_TOKEN yourself.")
     if not os.environ.get("GH_TOKEN") and not os.environ.get("GITHUB_TOKEN"):
         raise SystemExit("GH_TOKEN is not set, so the release cannot be created.")
-    run(["gh", "release", "create", tag, str(video),
+    run(["gh", "release", "create", tag, *[str(x) for x in paths],
          "--title", tag, "--notes", "Temporary host for an Instagram upload. Safe to delete."])
-    url = f"https://github.com/{repo}/releases/download/{tag}/{video.name}"
-    print(f"  hosted at {url}")
-    return url
+    urls = {x.name: f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths}
+    for name in urls:
+        print(f"  hosted {name}")
+    return urls
 
 
 def unhost(tag):
@@ -84,6 +86,21 @@ def unhost(tag):
     done = run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], must_work=False)
     print("  release removed" if done.returncode == 0
           else f"  could not remove release {tag}; delete it by hand")
+
+
+def make_cover(video, at_seconds):
+    """A still for the profile grid. Without one, Meta picks a frame itself.
+
+    -ss before -i so ffmpeg seeks rather than decoding up to the timestamp.
+    """
+    cover = video.with_name(f"{video.stem}-cover.jpg")
+    done = run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{at_seconds}",
+                "-i", str(video), "-frames:v", "1", "-q:v", "2", str(cover)], must_work=False)
+    if done.returncode != 0 or not cover.exists() or not cover.stat().st_size:
+        print("  no cover frame could be made; Instagram will choose one")
+        return None
+    print(f"  cover frame at {at_seconds}s ({cover.stat().st_size / 1e3:.0f} KB)")
+    return cover
 
 
 def wait_for_container(container_id, token, seconds):
@@ -112,15 +129,20 @@ def post(video, data, film):
     """Upload and publish. Returns the Instagram media id."""
     token, user = need("INSTAGRAM_ACCESS_TOKEN"), need("INSTAGRAM_USER_ID")
     tag = f"film-{data['id']}"
-    url = host(video, tag)
+    cover = make_cover(video, film.get("cover_seconds", 2.0))
+    urls = host([video] + ([cover] if cover else []), tag)
     try:
-        container = check(requests.post(f"{GRAPH}/{user}/media", timeout=120, data={
+        body = {
             "media_type": "REELS",
-            "video_url": url,
+            "video_url": urls[video.name],
             "caption": caption(data),
             "share_to_feed": "true" if film.get("share_to_feed", True) else "false",
             "access_token": token,
-        }), "container create").json()
+        }
+        if cover:
+            body["cover_url"] = urls[cover.name]
+        container = check(requests.post(f"{GRAPH}/{user}/media", timeout=120,
+                                        data=body), "container create").json()
         container_id = container["id"]
         wait_for_container(container_id, token, film.get("poll_seconds", 600))
         published = check(requests.post(f"{GRAPH}/{user}/media_publish", timeout=120, data={

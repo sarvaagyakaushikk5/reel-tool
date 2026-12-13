@@ -132,7 +132,7 @@ How a run goes:
 | --- | --- | --- |
 | `enabled` | `false` | local switch; the `ENABLE_CLAUDE_FILM` variable overrides it |
 | `every_days` | `2` | the cron runs daily, this decides which days make a film |
-| `seconds` | `30` | target length |
+| `seconds_min` / `seconds_max` | `30` / `45` | the range; the model picks a length to suit the topic |
 | `width` / `height` | `720` / `1280` | vertical, for Shorts |
 | `narration` | `false` | `true` adds a narrator, and a good deal of render time |
 | `privacy` | `"unlisted"` | `"public"` posts straight to the channel |
@@ -140,6 +140,7 @@ How a run goes:
 | `require_audio` | `true` | refuse to upload a film with no audio stream |
 | `platforms` | `["youtube"]` | where to publish; add `"instagram"` once its secrets exist |
 | `share_to_feed` | `true` | Instagram: also show the Reel on the profile grid |
+| `cover_seconds` | `2.0` | Instagram: which frame becomes the grid thumbnail |
 | `poll_seconds` | `600` | Instagram: how long to wait for Meta to process the video |
 | `styles` | 14 explainer styles | the pool OpenAI chooses from |
 
@@ -154,6 +155,30 @@ that is what OpenAI chooses from. Add one by putting its folder name and a descr
 Costs and limits, roughly: 30-60 minutes of Actions time per film (free and unlimited on a public
 repo; 2,000 minutes/month free on a private one), plus a long agentic run against your Claude
 plan. On Pro, every other day with Sonnet is about the ceiling; daily will hit rate limits.
+
+### Written for reach
+
+The brief asks for specific things because of how the two platforms rank short video. None of
+this is styling; each line targets a signal.
+
+- **The opening 1.5 seconds** must pose a question or a contradiction, with the answer withheld.
+  Hook retention is the gate on YouTube Shorts: nothing in the title, description or posting time
+  compensates for viewers leaving in the first two seconds.
+- **Length is a range, not a number.** 30-45 seconds. Shorts under 15 seconds lost reach because
+  they cannot clear the watch-time bar even at full retention, and a rushed explanation reads
+  worse than a slightly longer one. The model picks a length to suit the topic and `film-brief`
+  clamps it into range.
+- **The last beat is the most surprising true thing**, placed so the viewer leaves with it. Sends
+  (sharing by DM) is one of the three signals Instagram's head has named publicly, and it is
+  weighted most for viewers who do not follow you.
+- **The title is the hook**, a question or contradiction rather than a description.
+- **Three to five specific hashtags, never generic ones.** Instagram caps tags at five, ignores
+  the rest, and a wall of generic tags (fyp, viral, explore) reads as spam. Hashtags do not
+  expand reach at all; they only tell the platform what the film is about.
+
+Two things deliberately not done. Trending audio cannot be attached through the publishing API,
+which accepts a video file only, so a Reel's music must be inside the mp4; chasing it would mean
+posting by hand. And the tag spam above is counterproductive, not merely useless.
 
 ### Instagram
 

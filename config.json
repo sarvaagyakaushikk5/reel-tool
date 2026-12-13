@@ -13,7 +13,8 @@
   "film": {
     "enabled": false,
     "every_days": 1,
-    "seconds": 30,
+    "seconds_min": 30,
+    "seconds_max": 45,
     "width": 720,
     "height": 1280,
     "narration": true,
@@ -22,6 +23,7 @@
     "require_audio": true,
     "platforms": ["youtube", "instagram"],
     "share_to_feed": true,
+    "cover_seconds": 2.0,
     "poll_seconds": 600
   }
 }

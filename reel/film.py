@@ -81,7 +81,8 @@ def catalogue():
 DEFAULTS = {
     "enabled": False,
     "every_days": 2,
-    "seconds": 30,
+    "seconds_min": 30,
+    "seconds_max": 45,
     "width": 720,
     "height": 1280,
     "narration": False,
@@ -97,7 +98,7 @@ DEFAULTS = {
 BRIEF_PROMPT = """You are briefing an agent that makes a short film entirely in code, frame by frame.
 
 Topic: {topic}
-Length: about {seconds} seconds
+Length: between {seconds_min} and {seconds_max} seconds
 Frame: {width}x{height}, vertical, for YouTube Shorts
 Sound: {sound}
 
@@ -113,8 +114,23 @@ generator, so do not pick a style whose strength this topic cannot use, and neve
 because it sounds impressive.
 
 Then write a one-paragraph brief the agent can act on without asking a single question. It must
-name the style exactly as given, state the length and the frame size, open on one concrete image,
-and land a payoff by the end. Keep it to what fits in {seconds} seconds: one idea, not three.
+name the style exactly as given, state the length and the frame size.
+
+Choose the length within that range to fit the subject. Use the shorter end when one image
+carries the idea, the longer end when the explanation genuinely needs more steps. A rushed
+film is worse than a slightly longer one; padding is worse than both. State the length you
+chose, in seconds.
+
+The opening 1.5 seconds decide whether anyone sees the rest. Open on a question or a
+contradiction, not a title card, not a slow build, not a definition: something that makes the
+viewer need the answer. Withhold that answer until the end. Say in the brief what is on screen
+in the first second and what question it raises.
+
+Still one idea, not three, and it must land a payoff.
+
+End on one fact a viewer would send to a particular person. Not a call to action and not a
+sign-off: the single most surprising true thing in the film, placed last so it is what they
+leave with.
 
 Every factual claim must be true and checkable in a reputable source (agency, university,
 encyclopedia, journal). If the topic's premise is false or disputed, say so in the film itself.
@@ -122,13 +138,18 @@ Original artwork only: no brands, no famous characters, no real people.
 
 Then write the YouTube metadata.
 
+Give three to five hashtags, each specific to this topic. No generic reach tags (fyp, viral,
+explore, reels, shorts, foryou): Instagram caps tags at five, ignores the rest, and a wall of
+generic ones reads as spam.
+
 Reply with only JSON, and keep "brief" on a single line:
 {{"style": "one slug copied exactly from the list above",
   "style_reason": "one short sentence on why that style suits this topic",
   "id": "lowercase-hyphen-slug",
-  "title": "under 100 characters, no clickbait",
+  "title": "under 100 characters, written as the hook: a question or a contradiction, not a description. No clickbait, nothing the film does not deliver",
   "caption": "two or three sentences",
-  "hashtags": ["five", "tags", "without", "hash", "signs"],
+  "hashtags": ["three", "to", "five", "specific", "topical"],
+  "seconds": 38,
   "sources": ["https://...", "https://..."],
   "brief": "the one-paragraph brief"}}"""
 
@@ -270,7 +291,7 @@ def claude_prompt(data, film):
         f"/lemo-opuscar:lemo-opuscar Make this film in the {data['style_name']} style "
         f"(the library's '{data['style']}' folder). {data['brief']} "
         f"Sound: {sound}. "
-        f"Render {film['width']}x{film['height']} vertical, about {film['seconds']} seconds. "
+        f"Render {film['width']}x{film['height']} vertical, about {data.get('seconds') or film['seconds_max']} seconds. "
         f"Work completely unattended: ask no questions at any point. Where the library's workflow "
         f"calls for a round of questions with the user, pick sensible defaults and carry on. "
         f"Node, ffmpeg and Python are already installed, so do not install system software and do "
@@ -304,7 +325,7 @@ def brief(force=False):
     print(f"topic: {topic}")
 
     data = ask_openai(BRIEF_PROMPT.format(
-        topic=topic, seconds=film["seconds"],
+        topic=topic, seconds_min=film["seconds_min"], seconds_max=film["seconds_max"],
         width=film["width"], height=film["height"],
         sound=sound_note(film),
         catalogue=catalogue(),
@@ -323,8 +344,19 @@ def brief(force=False):
     print(f"style: {style} ({NAMES[style]}) - {data.get('style_reason', 'no reason given')}")
 
     data["id"] = re.sub(r"[^a-z0-9-]+", "-", data["id"].lower()).strip("-")[:60] or "film"
+
+    # The model chooses the length; keep it inside the range it was given.
+    try:
+        chosen = int(round(float(data.get("seconds") or film["seconds_max"])))
+    except (TypeError, ValueError):
+        chosen = film["seconds_max"]
+    data["seconds"] = min(max(chosen, film["seconds_min"]), film["seconds_max"])
+    if data["seconds"] != chosen:
+        print(f"length: {chosen}s asked for, clamped to {data['seconds']}s")
+    else:
+        print(f"length: {data['seconds']}s")
     data.update(topic=topic, style=style, style_name=NAMES[style],
-                seconds=film["seconds"], width=film["width"], height=film["height"],
+                width=film["width"], height=film["height"],
                 narration=film["narration"], status="briefed", briefed_at=now().isoformat())
 
     prompt = claude_prompt(data, film)
