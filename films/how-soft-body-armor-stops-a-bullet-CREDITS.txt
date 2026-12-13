@@ -1,0 +1,5 @@
+Picture: original diagrams drawn in code (canvas 2D); no third-party images.
+Fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1 (github.com/google/fonts, ofl/ibmplexsans, ofl/ibmplexmono).
+Narration: Kokoro-82M via kokoro-onnx (Apache-2.0), voice am_michael; speech check with faster-whisper (MIT).
+Music and sound effects: original, synthesized in code with numpy/scipy; no samples.
+Render/mix tooling: Lemo-Opuscar library (see its LICENSE).

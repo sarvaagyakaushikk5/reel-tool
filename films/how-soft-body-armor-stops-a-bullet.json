@@ -1,0 +1,43 @@
+{
+ "style": "hardcore-info",
+ "style_reason": "A line-art cutaway shows how the hidden layers of soft armor work together at impact.",
+ "id": "how-soft-body-armor-stops-a-bullet",
+ "title": "How Soft Body Armor Stops a Bullet",
+ "caption": "Soft body armor catches a bullet by spreading the load across layers of strong fibers. But stopping the bullet doesn\u2019t mean the impact can\u2019t injure you.",
+ "hashtags": [
+  "BodyArmor",
+  "Physics",
+  "MaterialsScience",
+  "ScienceExplained",
+  "YouTubeShorts"
+ ],
+ "sources": [
+  "https://www.ojp.gov/pdffiles1/nij/189633.pdf",
+  "https://nij.ojp.gov/library/publications/ballistic-resistance-body-armor-nij-standard-010107"
+ ],
+ "brief": "Make a 30-second, 720\u00d71280 vertical YouTube Short in Line-Art Cutaway style, using only original diagrams drawn in code. Open on a single bullet frozen just short of an unbranded vest panel. At 0\u20137s, open the panel into a side-on cutaway that reveals stacked fabric layers; narrator: \u201cA soft body armor vest doesn\u2019t stop a bullet with one hard wall. It uses layers of strong fibers.\u201d At 7\u201320s, animate the bullet pressing into the layers, the fibers pulling taut, and a highlight spreading outward along them as the bullet comes to rest; narrator: \u201cOn impact, the fibers pull tight, spreading the load beyond the point where the bullet hits.\u201d At 20\u201330s, hold the stopped bullet and the inward bulge on the back of the panel; narrator: \u201cThat\u2019s bullet-resistant, not bulletproof. Even when the vest stops a bullet it\u2019s rated for, the impact can still injure you.\u201d End on the held cutaway with the label \u201cSTOPPED \u2260 UNHARMED.\u201d Keep a quiet, precise electronic pulse under the narrator and through every gap to the final frame.",
+ "topic": "How bulletproof vests stop bullets",
+ "style_name": "Line-Art Cutaway",
+ "seconds": 30,
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-13T21:17:10.749524+00:00",
+ "posted": {
+  "youtube": {
+   "id": "q3lyoRNdzRU",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/q3lyoRNdzRU"
+  },
+  "instagram": {
+   "id": "18111216788199502",
+   "url": "https://www.instagram.com/reel/Dg51mDRBOKH/"
+  }
+ },
+ "posted_at": "2026-12-13T21:24:55.957135+00:00",
+ "video_file": "how-soft-body-armor-stops-a-bullet/how-soft-body-armor-stops-a-bullet.mp4",
+ "size_bytes": 7085173,
+ "video_id": "q3lyoRNdzRU",
+ "privacy_applied": "unlisted"
+}
