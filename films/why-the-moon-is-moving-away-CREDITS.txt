@@ -1,0 +1,9 @@
+Why is the Moon moving away? — third-party assets
+
+- Patrick Hand (font), Patrick Hand by Mariano Diez Rodriguez — SIL Open Font License 1.1 (fonts/OFL.txt). https://github.com/google/fonts/tree/main/ofl/patrickhand
+- Narration voice: Kokoro-82M (kokoro-onnx), voice bf_emma — Apache-2.0. See $LIB/core/tts/KOKORO-SOURCES.md
+- Speech check: faster-whisper (MIT).
+- Music: original score synthesised with Karplus–Strong plucked-string models (core/audio/pluck.py of the Lemo-Opuscar library, no samples).
+- Marker sounds: procedural noise synthesis (core/audio/sfx.py).
+- Drawings, hand and strokes: original vector code in index.html.
+- Fact: lunar recession of about 3.8 cm per year from lunar laser ranging (NASA / Apollo retroreflectors); lag angle and bulge size are exaggerated in the diagram.

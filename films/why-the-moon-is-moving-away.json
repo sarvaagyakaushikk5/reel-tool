@@ -1,0 +1,43 @@
+{
+ "style": "whiteboard",
+ "style_reason": "A stroke-by-stroke drawing makes it easy to follow how a tide on Earth can change the Moon\u2019s orbit.",
+ "id": "why-the-moon-is-moving-away",
+ "title": "Why is the Moon moving away from Earth?",
+ "caption": "The Moon raises tides on Earth, but those tides pull back. That tug changes the Moon\u2019s orbit by an amount we can measure from Earth.",
+ "hashtags": [
+  "#LunarRecession",
+  "#EarthMoonTides",
+  "#LunarOrbit",
+  "#LunarLaserRanging"
+ ],
+ "seconds": 38,
+ "sources": [
+  "https://science.nasa.gov/moon/facts/",
+  "https://www.britannica.com/science/tide",
+  "https://doi.org/10.1088/0034-4885/76/7/076901"
+ ],
+ "brief": "Make a 38-second Whiteboard Explainer at 720\u00d71280 vertical, using original vector strokes and a simple illustrated hand. In the first second, show Earth and the Moon with a dashed gap between them that visibly stretches; put \u201cWhy is the Moon moving away?\u201d on screen and start the narrator on that same question. From 3\u201312s, keep a single overhead diagram and have the hand draw a blue ocean outline with two exaggerated tidal bulges and labeled arrows showing Earth spinning and the Moon orbiting counterclockwise; narrate: \u201cThe Moon\u2019s gravity raises tides on Earth. Earth spins faster than the Moon orbits.\u201d From 12\u201323s, draw a faint Earth\u2013Moon centerline and tilt the bulge axis slightly ahead of it in the direction of rotation; narrate: \u201cThat spin carries the tidal bulges a little ahead of the Moon.\u201d From 23\u201331s, draw an arrow at the Moon along its direction of travel to show the forward component of the tides\u2019 pull, but save the wider orbital path for the reveal; narrate: \u201cThe tides have gravity too, so they tug the Moon forward.\u201d From 31\u201338s, draw the wider orbit as an exaggerated schematic, not a sudden jump, and write \u201c+3.8 cm/year\u201d; narrate: \u201cThat tug widens the orbit. The Moon gets about 3.8 centimeters farther from Earth every year.\u201d Hold that number through the final frame with no further text or speech. Play a light plucked-string rhythm under the narrator from the first frame, low under speech and audible in every gap and through the final frame.",
+ "topic": "Why the Moon is slowly moving away from Earth",
+ "style_name": "Whiteboard Explainer",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-14T08:56:21.195222+00:00",
+ "posted": {
+  "youtube": {
+   "id": "0DEIqkIcfNQ",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/0DEIqkIcfNQ"
+  },
+  "instagram": {
+   "id": "18172898977472237",
+   "url": "https://www.instagram.com/reel/Dg7FmpgJBfl/"
+  }
+ },
+ "posted_at": "2026-12-14T09:04:11.975828+00:00",
+ "video_file": "why-the-moon-is-moving-away/why-the-moon-is-moving-away.mp4",
+ "size_bytes": 3923785,
+ "video_id": "0DEIqkIcfNQ",
+ "privacy_applied": "unlisted"
+}
