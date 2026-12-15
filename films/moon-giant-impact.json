@@ -1,0 +1,42 @@
+{
+ "style": "assembly-line-diagram",
+ "style_reason": "A station-by-station diagram makes the leap from planetary collision to orbiting debris to Moon easy to follow.",
+ "id": "moon-giant-impact",
+ "title": "Was part of the Moon once part of Earth?",
+ "caption": "The giant impact hypothesis traces the Moon\u2019s origin to a collision with early Earth. The key is what happened to the debris that stayed in orbit.",
+ "hashtags": [
+  "#GiantImpactHypothesis",
+  "#MoonFormation",
+  "#LunarOrigins",
+  "#Theia"
+ ],
+ "seconds": 38,
+ "sources": [
+  "https://science.nasa.gov/moon/formation/",
+  "https://doi.org/10.1126/science.1226073"
+ ],
+ "brief": "Make a 38-second Assembly-Line Diagram at 720\u00d71280 in vertical format for YouTube Shorts, drawing all artwork in code. In the first second, show a large blue Earth and a gray Moon side by side with a question mark between them and the immediate on-screen question \u2018Was part of the Moon once part of Earth?\u2019 Begin reading it aloud on the first frame. From 3\u201313s, scroll down a vertical process track to COLLISION: a smaller world clips early Earth and sends fragments outward; narrate, \u2018In the leading hypothesis, a world about the size of Mars struck the young Earth.\u2019 From 13\u201322s, follow the fragments to ORBIT, tracing curved paths into a debris disk; narrate, \u2018Some of the debris stayed in orbit, forming a disk around Earth.\u2019 From 22\u201330s, follow the disk to MOON FORMS, where fragments gather into larger clumps and then one Moon in a time-compressed animation; narrate, \u2018Over time, orbiting debris gathered to form the Moon.\u2019 Keep the debris neutral gray until 30s, then reveal its provenance schematically: replay a single arc from Earth\u2019s outer layers to the disk and into the Moon, turning that arc blue as the narrator delivers the last line: \u2018If the giant impact hypothesis is right, part of the Moon was once part of Earth.\u2019 Hold that line on screen through 38s with no sign-off. Use original geometric artwork and a soft, steady synth pulse that runs from the first frame through the final frame, ducking under the narration and carrying every gap.",
+ "topic": "How the Moon formed according to the giant impact hypothesis",
+ "style_name": "Assembly-Line Diagram",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-15T21:27:21.405694+00:00",
+ "posted": {
+  "youtube": {
+   "id": "PP53b0ODtWo",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/PP53b0ODtWo"
+  },
+  "instagram": {
+   "id": "18455133988130576",
+   "url": "https://www.instagram.com/reel/Dg_BBjLh4vx/"
+  }
+ },
+ "posted_at": "2026-12-15T21:41:02.847449+00:00",
+ "video_file": "moon-giant-impact/moon-giant-impact.mp4",
+ "size_bytes": 9461667,
+ "video_id": "PP53b0ODtWo",
+ "privacy_applied": "unlisted"
+}

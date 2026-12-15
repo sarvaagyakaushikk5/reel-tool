@@ -1,0 +1,8 @@
+Third-party assets in moon-giant-impact.mp4
+
+Narration voice: Kokoro-82M ("am_michael"), hexgrad, Apache License 2.0. ONNX export by Taylor Chu; runtime kokoro-onnx (MIT). Generated speech.
+Fonts (SIL Open Font License 1.1, self-hosted in fonts/):
+  Big Shoulders Display, by Patric King / Chicago Printmaking Collaborative. https://github.com/google/fonts/tree/main/ofl/bigshouldersdisplay
+  Archivo, by Omnibus-Type. https://github.com/google/fonts/tree/main/ofl/archivo
+Music and sound effects: original, synthesised in code (mix.py, with the library's numpy foley helpers). No samples.
+Artwork: original geometric drawings, made in code (film.js). No images, footage or maps.
