@@ -1,0 +1,42 @@
+{
+ "style": "precise-mechanism",
+ "style_reason": "Separate colors make it easy to track the asphalt patch, the water and the roadbed through each wheel pass.",
+ "id": "why-potholes-come-back",
+ "title": "Why Can a Pothole Come Back in the Exact Same Spot?",
+ "caption": "A smooth patch can make a road look fixed. Here\u2019s how the same spot can break open again when the layer beneath it still can\u2019t support traffic.",
+ "hashtags": [
+  "#PotholeRepair",
+  "#AsphaltPatching",
+  "#RoadDrainage",
+  "#PavementMaintenance"
+ ],
+ "seconds": 38,
+ "sources": [
+  "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/99200/99200.pdf",
+  "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/"
+ ],
+ "brief": "Make a 38-second, 720\u00d71280 vertical YouTube Short in Color-Coded Mechanism (precise-mechanism), using original vector artwork drawn entirely in code. In the first second, match-cut a smooth orange patch to a jagged hole in the exact same spot as the narrator starts, \u201cWhy\u2019s the hole back right where they fixed it?\u201d At 1.5\u20138s, rewind to the smooth patch and show a generic wheel rolling over it: \u201cNot every patch fails. Let\u2019s follow one that does.\u201d At 8\u201317s, slide into a side view without moving the patch on screen; show blue rainwater slipping through a nearby crack and spreading into the tan roadbed: \u201cRain can slip through a crack and soak the layer beneath the asphalt.\u201d At 17\u201327s, keep the surface in view and show successive wheel passes flexing it until a crack opens and pieces break loose: \u201cAs wheels keep passing over that spot, the pavement can bend, crack, and break apart.\u201d At 27\u201338s, replay the opening patch-to-hole match cut in side view so the wet, yielding roadbed stays visible under both states; land the final narrated line, also on screen: \u201cA patch can fill the hole without fixing the weak layer that holds the road up.\u201d Use a light instrumental beat with soft percussion and muted synth under the narrator, let it carry every speech gap, and keep it audible through the final frame; end on the comparison with no logo or sign-off.",
+ "topic": "Why potholes keep reappearing on repaired roads",
+ "style_name": "Color-Coded Mechanism",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-16T20:55:14.925741+00:00",
+ "posted": {
+  "youtube": {
+   "id": "ocGD5j-5rI0",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/ocGD5j-5rI0"
+  },
+  "instagram": {
+   "id": "18060500516659502",
+   "url": "https://www.instagram.com/reel/DhBhrKphgLm/"
+  }
+ },
+ "posted_at": "2026-12-16T21:04:51.522305+00:00",
+ "video_file": "why-potholes-come-back/why-potholes-come-back.mp4",
+ "size_bytes": 2968172,
+ "video_id": "ocGD5j-5rI0",
+ "privacy_applied": "unlisted"
+}

@@ -1,0 +1,5 @@
+Fonts: Inter (OFL 1.1, Rasmus Andersson) and IBM Plex Mono (OFL 1.1, IBM) — Google Fonts, self-hosted in fonts/.
+Voice: Kokoro-82M via kokoro-onnx, voice am_michael (Apache-2.0); speech check with faster-whisper (MIT).
+Music and foley: original, synthesized with numpy/scipy in mix.py; no samples.
+Artwork: original vector drawing in canvas code; no third-party images.
+Render/mux tools: Lemo-Opuscar core (library tooling).
