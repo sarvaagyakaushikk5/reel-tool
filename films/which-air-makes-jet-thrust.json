@@ -1,0 +1,43 @@
+{
+ "style": "hardcore-info",
+ "style_reason": "A cutaway makes it easy to follow two streams of air through the same engine.",
+ "id": "which-air-makes-jet-thrust",
+ "title": "Does the hottest air make most of a jet\u2019s thrust?",
+ "caption": "Follow two streams of air through a high-bypass turbofan. Both help push the plane forward, but only one goes through the burner.",
+ "hashtags": [
+  "#JetThrust",
+  "#Turbofan",
+  "#BypassAir",
+  "#JetEngineCutaway"
+ ],
+ "seconds": 38,
+ "sources": [
+  "https://www.grc.nasa.gov/www/k-12/airplane/aturbf.html",
+  "https://www.grc.nasa.gov/www/k-12/airplane/thrsteq.html",
+  "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amt_powerplant_handbook"
+ ],
+ "brief": "Make a 38-second Line-Art Cutaway at 720\u00d71280, drawing every frame in code with original, unbranded artwork. In the first second, show a generic high-bypass turbofan already cut open, nose left, with a hot inner stream and a cool outer stream drawn at equal visual weight; put \u201cDoes the hottest air make most of the thrust?\u201d on screen immediately and start the narrator on that same question. At 4\u201310s, trace air from the front fan into the two paths as the narrator says, \u201cThe front fan sends some air into the core and the rest around it.\u201d At 10\u201318s, highlight the compressor and burner in sequence: \u201cInside the core, the compressor squeezes the air. Fuel burns in that compressed air.\u201d At 18\u201325s, show the hot gas spinning the turbine and trace its shaft back to the fan: \u201cThe hot gas spins a turbine, and a shaft carries that power back to the fan.\u201d At 25\u201330s, animate both streams accelerating rearward and add one forward arrow on the engine: \u201cThe engine pushes air backward, and the air pushes the engine forward.\u201d At 30\u201338s, emphasize the outer stream for the first time and leave the final caption over the cutaway as the narrator delivers the last line: \u201cIn a high-bypass turbofan, most of the thrust comes from air that never goes through the burner.\u201d Use a restrained brushed-percussion pulse and low synth bed under the voice; keep the music audible between lines and through the final frame, with no outro.",
+ "topic": "How a jet engine produces thrust",
+ "style_name": "Line-Art Cutaway",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-17T20:53:25.975898+00:00",
+ "posted": {
+  "youtube": {
+   "id": "vqJsZRIeJw8",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/vqJsZRIeJw8"
+  },
+  "instagram": {
+   "id": "17922492777471242",
+   "url": "https://www.instagram.com/reel/DhEGjGUNQkn/"
+  }
+ },
+ "posted_at": "2026-12-17T21:05:31.511206+00:00",
+ "video_file": "which-air-makes-jet-thrust/which-air-makes-jet-thrust.mp4",
+ "size_bytes": 13564844,
+ "video_id": "vqJsZRIeJw8",
+ "privacy_applied": "unlisted"
+}

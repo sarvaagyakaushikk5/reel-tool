@@ -1,0 +1,6 @@
+Which air makes jet thrust? — third-party assets
+
+- Narration: Kokoro-82M TTS (voice bm_george) via kokoro-onnx — Apache-2.0.
+- Fonts: IBM Plex Sans and IBM Plex Mono (IBM Corp.) — SIL Open Font License 1.1, from github.com/google/fonts (fonts/).
+- Speech check: faster-whisper (MIT).
+- Music, foley, artwork: original, generated in code (mix.py, index.html). No samples used.
