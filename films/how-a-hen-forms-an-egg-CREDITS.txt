@@ -1,0 +1,5 @@
+Fonts (SIL OFL 1.1, self-hosted in fonts/): Kalam Bold, Patrick Hand: github.com/google/fonts (ofl/kalam, ofl/patrickhand)
+Narration: Kokoro-82M via kokoro-onnx, voice af_heart (Apache-2.0): github.com/thewh1teagle/kokoro-onnx
+Speech check: faster-whisper (MIT), Whisper base.en model (MIT)
+Music and sound: original, synthesised in code (physically modelled plucked strings, procedural pencil taps and pen foley); no samples used
+Picture: original strokes drawn in code (Canvas 2D); glyph skeleton data (glyphs.json) derived from the two OFL fonts above
