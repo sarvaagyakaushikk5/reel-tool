@@ -1,0 +1,43 @@
+{
+ "style": "blueprint",
+ "style_reason": "A blueprint profile makes it easy to see a straight hull bend before it breaks.",
+ "id": "underwater-blast-no-contact",
+ "title": "How Can an Underwater Explosion Break a Ship Without Touching It?",
+ "caption": "An underwater explosion can damage a hull without direct contact. The key is what the water carries to the ship.",
+ "hashtags": [
+  "#UnderwaterExplosion",
+  "#ShockWavePhysics",
+  "#ShipHull",
+  "#NavalEngineering"
+ ],
+ "seconds": 34,
+ "sources": [
+  "https://www.britannica.com/science/shock-wave",
+  "https://oceanservice.noaa.gov/facts/sound.html",
+  "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+ ],
+ "brief": "Make a 34-second vertical YouTube Short at 720x1280 in blueprint - Blueprint, using original coded white line art on deep blue. In the first second, flash from a straight ship profile to the same profile with a jagged break, with nothing shown striking it and the question \u201cNothing hit it?\u201d centered on screen; start the narrator immediately: \u201cHow can an underwater explosion break a ship without touching it?\u201d At 4\u201313 seconds, rewind the damage and move the view below the waterline, keeping the explosion offscreen as a single compressed band crosses the blue grid; narrate, \u201cAn explosion underwater sends a sudden pulse of pressure through the water.\u201d At 13\u201323 seconds, cut to a close-up of the intact hull and leave its original straight outline as a faint reference; narrate, \u201cA steel hull looks rigid, but it can bend under a load.\u201d Save the connection for 23\u201334 seconds: bring the pressure band into the hull view, show the hull briefly flex away from its reference line, then freeze on the same break seen at the start. End with the narrator\u2019s final line, also shown as the final caption: \u201cNo solid object has to hit the ship. The water can push hard enough to break it.\u201d Use an original muted synth pulse and soft ticking percussion, ducked under the narrator and audible through every gap and the final frame. Keep the diagram schematic, with no scale, charge, or placement details.",
+ "topic": "How an underwater explosion can break a ship without touching it",
+ "style_name": "Blueprint",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-19T20:48:42.851485+00:00",
+ "posted": {
+  "youtube": {
+   "id": "JBbUDHEgzjg",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/JBbUDHEgzjg"
+  },
+  "instagram": {
+   "id": "18080640809782084",
+   "url": "https://www.instagram.com/reel/DhJPFiPhQXA/"
+  }
+ },
+ "posted_at": "2026-12-19T20:56:19.719992+00:00",
+ "video_file": "underwater-blast-no-contact/underwater-blast-no-contact.mp4",
+ "size_bytes": 10561364,
+ "video_id": "JBbUDHEgzjg",
+ "privacy_applied": "unlisted"
+}

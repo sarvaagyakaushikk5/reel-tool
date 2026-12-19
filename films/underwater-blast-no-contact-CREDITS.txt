@@ -1,0 +1,5 @@
+Fonts (SIL OFL 1.1, Google Fonts): Architects Daughter, B612 (fonts/)
+Voice: Kokoro-82M via kokoro-onnx, voice am_michael (Apache-2.0)
+Speech check: faster-whisper (MIT)
+Music and sound effects: original, synthesized in mix.py (numpy/scipy); no samples
+Picture: original code (Canvas 2D); no third-party images
