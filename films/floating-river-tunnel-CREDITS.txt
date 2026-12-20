@@ -1,0 +1,4 @@
+Fonts (SIL OFL 1.1, from github.com/google/fonts): Big Shoulders Display, Archivo.
+Voice: Kokoro-82M via kokoro-onnx (Apache-2.0), voice am_michael; checked with faster-whisper.
+Music and foley: original, synthesized procedurally with numpy/scipy (core/audio/sfx.py of the Lemo-Opuscar library). No samples.
+Artwork: original vector drawing in code (canvas 2D). Rendering tools: Lemo-Opuscar library.
