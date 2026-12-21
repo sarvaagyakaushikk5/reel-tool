@@ -1,0 +1,42 @@
+{
+ "style": "precise-mechanism",
+ "style_reason": "Color coding lets viewers follow the heat without confusing the reactor water with the steam that drives the turbine.",
+ "id": "reactor-water-turbine",
+ "title": "Does the water inside a nuclear reactor reach the turbine?",
+ "caption": "Follow the heat from a pressurized-water reactor to an electrical generator. The key is what crosses from one water loop to the other.",
+ "hashtags": [
+  "#NuclearPower",
+  "#PressurizedWaterReactor",
+  "#SteamTurbine",
+  "#ElectricityGeneration"
+ ],
+ "seconds": 38,
+ "sources": [
+  "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+  "https://www.eia.gov/energyexplained/nuclear/nuclear-power-plants.php"
+ ],
+ "brief": "Make a 38-second Color-Coded Mechanism in a 720\u00d71280 vertical frame for YouTube Shorts, using only original, code-drawn vector art. In the first second, show a red water pulse leaving a reactor cutaway above a turbine, with the pipe connection cropped out; start the narration immediately with \u201cDoes this reactor water ever reach the turbine?\u201d and put \u201cDOES THIS WATER REACH THE TURBINE?\u201d on screen. At 4\u201313 seconds, focus on the core, labeled \u201cPRESSURIZED-WATER REACTOR,\u201d and animate heat spreading from the fuel into the red water as the narrator says, \u201cSplitting atoms in the fuel releases heat. The water flowing through the core is kept under pressure so it doesn\u2019t boil.\u201d At 13\u201325 seconds, cut to the turbine and generator without showing where the steam comes from; animate pale-blue steam spinning the blades and the shared shaft turning as the narrator says, \u201cAt the turbine, steam pushes the blades. The spinning shaft turns a generator, which makes electricity.\u201d At 25\u201338 seconds, reveal the whole diagram and zoom into the steam generator: show red water returning to the reactor, amber heat arrows crossing the metal tube walls, and blue water boiling on the other side before its steam heads to the turbine. End the narration with \u201cHeat passes through metal tubes and boils water in a separate loop. The reactor water never reaches the turbine. Its heat does.\u201d Hold on the two visibly separate paths through the last frame. Use an original, steady synth pulse with soft mechanical percussion from the first frame to the last; keep it low under the narrator and let it carry every gap without silence.",
+ "topic": "How nuclear reactors generate electricity",
+ "style_name": "Color-Coded Mechanism",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-21T20:56:04.960822+00:00",
+ "posted": {
+  "youtube": {
+   "id": "1hBkU6uPVrE",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/1hBkU6uPVrE"
+  },
+  "instagram": {
+   "id": "17925277230535578",
+   "url": "https://www.instagram.com/reel/DhOaTqVOB1f/"
+  }
+ },
+ "posted_at": "2026-12-21T21:10:34.607042+00:00",
+ "video_file": "reactor-water-turbine/reactor-water-turbine.mp4",
+ "size_bytes": 7894886,
+ "video_id": "1hBkU6uPVrE",
+ "privacy_applied": "unlisted"
+}
