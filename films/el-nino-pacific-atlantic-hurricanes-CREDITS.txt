@@ -1,0 +1,6 @@
+Architects Daughter (font, burned subtitles and board lettering): Kimberly Geswein, SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl/architectsdaughter
+Kokoro-82M voice via kokoro-onnx (narration, default voice): Apache-2.0
+Music bed: original, synthesized with the library's Karplus-Strong pluck models (core/audio/pluck.py); no samples used.
+Foley: procedural synthesis (core/audio/sfx.py).
+Map outlines, icons, drawing hand: original, drawn in code. No map data used; outlines are schematic.
+Speech check: faster-whisper (MIT).

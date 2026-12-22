@@ -1,0 +1,42 @@
+{
+ "style": "whiteboard",
+ "style_reason": "A hand-drawn Pacific map lets each new stroke connect weaker trade winds to weather far beyond the ocean.",
+ "id": "el-nino-pacific-atlantic-hurricanes",
+ "title": "How can a warmer Pacific mean fewer Atlantic hurricanes?",
+ "caption": "El Ni\u00f1o starts in the tropical Pacific, but its effects reach far beyond it. See how weaker trade winds can shift tropical rain and make it harder for hurricanes to form in the Atlantic.",
+ "hashtags": [
+  "#ElNino",
+  "#ENSO",
+  "#PacificTradeWinds",
+  "#AtlanticHurricanes"
+ ],
+ "seconds": 42,
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/ninonina.html",
+  "https://www.noaa.gov/news-release/noaa-predicts-near-normal-2023-atlantic-hurricane-season"
+ ],
+ "brief": "Make a 42-second Whiteboard Explainer (whiteboard) at 720\u00d71280, vertical, with original map outlines, icons, and a stylized drawing hand rendered entirely in code. From the first frame, show a warm orange patch labeled PACIFIC beside a hurricane spiral labeled ATLANTIC and the question \u2018Warmer Pacific, fewer Atlantic hurricanes?\u2019; the narrator opens with \u2018How can a warmer Pacific mean fewer Atlantic hurricanes?\u2019 but the spiral doesn\u2019t change yet. From 4\u201319 seconds, have the hand draw westward trade-wind arrows and a blue upwelling arrow off South America, then shorten both as the orange surface band spreads east; narrate \u2018Normally, trade winds push warm surface water west, and cold water rises off South America. When those winds weaken, warm water spreads east and less cold water rises. That\u2019s El Ni\u00f1o.\u2019 From 19\u201331 seconds, slide rain clouds east along the equator, then draw a rain icon over the southern United States; narrate \u2018Tropical rain shifts east with the warm water. That changes airflow far beyond the Pacific. Winters across the southern United States tend to get wetter.\u2019 From 31\u201342 seconds, return to the Atlantic spiral and draw two wind arrows at different heights moving at different speeds, then let the developing spiral lose its shape as the narrator delivers the payoff: \u2018Over the Atlantic, winds can change more with height, disrupting developing storms. So a warmer Pacific can mean fewer Atlantic hurricanes.\u2019 Hold on that final fact with nothing after it; run a light, original plucked music bed beneath the voice, through every pause, and through the final frame.",
+ "topic": "What causes El Ni\u00f1o and how it changes weather worldwide",
+ "style_name": "Whiteboard Explainer",
+ "width": 720,
+ "height": 1280,
+ "narration": true,
+ "status": "posted",
+ "briefed_at": "2026-12-22T20:57:10.655977+00:00",
+ "posted": {
+  "youtube": {
+   "id": "o_bJYGtpILE",
+   "privacy": "unlisted",
+   "url": "https://youtube.com/shorts/o_bJYGtpILE"
+  },
+  "instagram": {
+   "id": "18140642375500067",
+   "url": "https://www.instagram.com/reel/DhRAEDFAmSs/"
+  }
+ },
+ "posted_at": "2026-12-22T21:19:05.431299+00:00",
+ "video_file": "el-nino-pacific-atlantic-hurricanes/el-nino-pacific-atlantic-hurricanes.mp4",
+ "size_bytes": 8606793,
+ "video_id": "o_bJYGtpILE",
+ "privacy_applied": "unlisted"
+}
